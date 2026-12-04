@@ -587,6 +587,7 @@ tfoot td{font-weight:700;background:var(--sunk)}
     <div class="stat" id="t-edit" hidden><small>編輯中</small><b class="num" id="t-eid" style="font-size:13px"></b></div>
     <div class="act">
       <button class="btn ghost" id="b-ov">下單總覽</button>
+      <button class="btn ghost" id="b-an">下單分析</button>
       <button class="btn ghost" id="b-clear">清空</button>
       <button class="btn pri" id="b-review">檢視並送出</button>
     </div>
@@ -1131,6 +1132,7 @@ function openOverview(){
 }
 $('#b-review').addEventListener('click',openReview);
 $('#b-ov').addEventListener('click',openOverview);
+$('#b-an').addEventListener('click',()=>openAnalysis(S.qty,branchesForExport()||[],S.dealer.store||''));
 function openReview(){
   const L=lines(S.qty); const t=totals();
   const rows=L.map(l=>`<tr><td>${esc(l.zh||l.en)}<div class="code">${esc(l.style)} ／ ${esc(l.sku)}</div></td><td>${esc(l.color)}</td><td>${esc(l.size)}</td><td class="r num">${l.qty}</td></tr>`).join('');
@@ -1297,10 +1299,11 @@ function renderMine(){
   const box=$('#mine');
   const lg=(AUTH&&!AUTH.get())?'<div class="msg info" style="margin-bottom:10px">在「下單」頁上方用 Email 登入後，換手機或電腦也看得到同一個 Email 下的所有訂單。</div>':'';
   if(!mineDocs.length){ box.innerHTML='<div class="section-title">我的訂單</div>'+lg+'<div class="msg info">還沒有送出的訂單。到「下單」填好數量後按「檢視並送出」。</div><div id="mine-msg" style="margin-top:10px"></div>'; return; }
-  box.innerHTML='<div class="section-title">我的訂單</div>'+lg+'<div class="cards">'+mineDocs.map(o=>`<div class="oc"><h3>${esc(o.store)} <span class="num" style="font-weight:400;color:var(--muted);font-size:13px">${esc(o.oid)}</span><span class="pill ${o.status==='已確認'?'ok':''}">${esc(o.status||'已送出')}</span>${o.branches&&o.branches.length?`<span class="pill">連鎖 ${o.branches.length} 店</span>`:''}</h3><div class="sub">${fmtTime(o.submittedAt)} ・ ${o.styles} 款色 ・ <b>${fmt(o.qty)}</b> 件</div><div class="acts"><button class="btn sm" data-xls="${esc(o.oid)}">Excel</button><button class="btn sm" data-csv="${esc(o.oid)}">CSV</button><button class="btn sm" data-del="${esc(o.oid)}">刪除</button><button class="btn sm pri" data-edit="${esc(o.oid)}">修改</button></div></div>`).join('')+'</div><div id="mine-msg" style="margin-top:10px"></div>';
+  box.innerHTML='<div class="section-title">我的訂單</div>'+lg+'<div class="cards">'+mineDocs.map(o=>`<div class="oc"><h3>${esc(o.store)} <span class="num" style="font-weight:400;color:var(--muted);font-size:13px">${esc(o.oid)}</span><span class="pill ${o.status==='已確認'?'ok':''}">${esc(o.status||'已送出')}</span>${o.branches&&o.branches.length?`<span class="pill">連鎖 ${o.branches.length} 店</span>`:''}</h3><div class="sub">${fmtTime(o.submittedAt)} ・ ${o.styles} 款色 ・ <b>${fmt(o.qty)}</b> 件</div><div class="acts"><button class="btn sm" data-an="${esc(o.oid)}">下單分析</button><button class="btn sm" data-xls="${esc(o.oid)}">Excel</button><button class="btn sm" data-csv="${esc(o.oid)}">CSV</button><button class="btn sm" data-del="${esc(o.oid)}">刪除</button><button class="btn sm pri" data-edit="${esc(o.oid)}">修改</button></div></div>`).join('')+'</div><div id="mine-msg" style="margin-top:10px"></div>';
 }
 $('#mine').addEventListener('click',async e=>{
   const ed=e.target.closest('[data-edit]'); const cv=e.target.closest('[data-csv]'); const xv=e.target.closest('[data-xls]');
+  const anv=e.target.closest('[data-an]'); if(anv){ const o=mineDocs.find(x=>x.oid===anv.dataset.an); if(o) openAnalysis(qtyFromLines(o.lines),branchesFromOrder(o)||[],`${o.store||''} ${o.oid}`); return; }
   const dv=e.target.closest('[data-del]');
   if(dv){ const oid=dv.dataset.del;
     if(dv.dataset.armed!=='1'){ dv.dataset.armed='1'; dv.textContent='確定刪除？'; dv.classList.add('pri'); setTimeout(()=>{ if(dv.isConnected&&dv.dataset.armed==='1'){ dv.dataset.armed=''; dv.textContent='刪除'; dv.classList.remove('pri'); } },4000); return; }
@@ -1526,6 +1529,8 @@ async function buildBook(qty, meta){
   const thin={style:'thin',color:{argb:'FFBFBFBF'}}; const border={top:thin,left:thin,bottom:thin,right:thin};
   const fill=c=>({type:'pattern',pattern:'solid',fgColor:{argb:c}});
   const sum=wb.addWorksheet('總表',{views:[{showGridLines:false}]});
+  const anWs=wb.addWorksheet('下單分析',{views:[{showGridLines:false}]});
+  const pos={};
   const totals={};
   const imgCache={};
   if(meta.images!==false) await prefetchXlImgs(ITEMS,xlProg);
@@ -1547,6 +1552,7 @@ async function buildBook(qty, meta){
     let r=5;
     for(const it of its){
       const row=ws.getRow(r); const q=qty[it.id]||{};
+      pos[it.id]={sh,row:r,cols:Object.fromEntries(sizes.map((z,j)=>[z,colL(cS0+j)]).filter(([z])=>it.sizes.includes(z)))};
       const vals=[it.id,it.no||'',null,null,it.sheet||'',whenOf(it),it.cat||'',it.gen||'',it.style||'',it.zh||'',it.en,it.color,it.cc||'',it.sku||'',it.season||'',it.act||'',String(it.fab||'').replace(/^產地：/,''),it.ov||'',it.dt||'',[it.note,it.rpBorrow?'【同款實體圖】'+it.rpBorrow:''].filter(Boolean).join('\n'),it.price||null];
       vals.forEach((v,k)=>{ const c=row.getCell(k+1); c.value=v; c.font=F; c.border=border; c.alignment={vertical:k>=17&&k<=19?'top':'middle',wrapText:k>=4}; });
       row.getCell(cPrice).numFmt='#,##0';
@@ -1571,7 +1577,7 @@ async function buildBook(qty, meta){
     tr.height=20;
     totals[sh]={last:r-1,tot:`${colL(cTot)}${r}`,amt:`${colL(cAmt)}${r}`,totCol:colL(cTot),amtCol:colL(cAmt),grpCol:colL(cGrp),serCol:colL(cSer),szNCol:colL(cSzN)};
   }
-  let brInfo=null;
+  let brInfo=null, brSheets=[];
   if(meta._mode==='chain'&&meta.branches&&meta.branches.length){
     const B=meta.branches; const ws=wb.addWorksheet('分店配貨',{views:[{state:'frozen',xSplit:8,ySplit:4,showGridLines:false}]});
     const head=['KEY','分頁','款號','色碼 SKU','英文品名','中文品名','顏色','尺寸',...B.map(b=>b.name),'合計','建議售價(NT$)','零售金額(NT$)'];
@@ -1590,6 +1596,7 @@ async function buildBook(qty, meta){
     const tr=ws.getRow(r); tr.getCell(5).value='合計'; for(let c=c0;c<=cT;c++){ tr.getCell(c).value={formula:`SUM(${colL(c)}5:${colL(c)}${r-1})`}; } tr.getCell(cA).value={formula:`SUM(${colL(cA)}5:${colL(cA)}${r-1})`}; tr.getCell(cA).numFmt='#,##0';
     for(let c=2;c<=cA;c++){ const cell=tr.getCell(c); cell.font={...F,bold:true}; cell.fill=fill('FFEBEBE8'); cell.border=border; }
     brInfo={B,c0,cP,last:r-1,tot:r};
+    { const usedNames=new Set(wb.worksheets.map(w=>w.name)); brSheets=B.map(b=>wb.addWorksheet(anSafeSheet('分析-'+b.name,usedNames),{views:[{showGridLines:false}]})); }
   }
   // 總表
   const qn=sh=>`'${String(sh).replace(/'/g,"''")}'`;
@@ -1637,8 +1644,277 @@ async function buildBook(qty, meta){
   if(brInfo){ let y=r+2; sum.getCell(`A${y}`).value='各分店下單'; sum.getCell(`A${y}`).font={...F,bold:true,size:12}; y++;
     ['分店','訂購總數','零售金額(NT$)'].forEach((h,k)=>{ const c=sum.getRow(y).getCell(k+1); c.value=h; c.font={name:'Arial',size:10,bold:true,color:{argb:'FFFFFFFF'}}; c.fill=fill('FF111111'); c.border=border; c.alignment={horizontal:'center'}; }); y++;
     brInfo.B.forEach((b,k)=>{ const col=colL(brInfo.c0+k); const P=colL(brInfo.cP); const row=sum.getRow(y); row.getCell(1).value=b.name; row.getCell(2).value={formula:`'分店配貨'!${col}${brInfo.tot}`}; row.getCell(3).value={formula:`SUMPRODUCT('分店配貨'!${col}5:${col}${Math.max(5,brInfo.last)},'分店配貨'!${P}5:${P}${Math.max(5,brInfo.last)})`}; for(let c=1;c<=3;c++){ const cell=row.getCell(c); cell.font=F; cell.border=border; if(c>1) cell.numFmt='#,##0'; } y++; }); }
+  buildAnalysis(wb,{qty,meta,pos,anWs,brInfo,brSheets,F,border,fill});
   return wb;
 }
+const anG=(typeof anGroup==='function')?anGroup:(sheet=>{ const s=String(sheet||''); if(/鞋|FTW|SHOE/i.test(s)) return '鞋款'; if(/配|袋|帽|ACC|BAG|CAP/i.test(s)) return '配件'; return '服裝'; });
+const anS=(typeof anSeries==='function')?anSeries:(it=>{ const m=String((it&&it.series)||'').match(/系列[：:]\s*([^\n]+)/); return (m&&m[1].trim())||String((it&&it.theme)||'').trim()||'未標系列'; });
+// ===== 下單分析（總分析＋各分店分析）：全部用公式連到「_分析資料」，改數量會跟著重算 =====
+const AN_HELPER='_分析資料';
+function anSafeSheet(name,used){ let s=String(name||'').replace(/[\\\/?*\[\]:]/g,' ').trim().slice(0,31)||'分析'; let k=2, base=s; while(used.has(s)){ s=(base.slice(0,28)+'-'+k); k++; } used.add(s); return s; }
+function anNewOld(it){ const t=String(it.note||'')+' '+String(it.theme||''); if(/延續|續款|CARRY/i.test(t)) return '延續款'; if(/新款|NEW/i.test(t)) return '新款'; return '未標示'; }
+function anPriceBands(){
+  const ps=ITEMS.map(i=>Number(i.price)||0).filter(p=>p>0).sort((a,b)=>a-b); if(!ps.length) return {edges:[],label:()=>'未標價'};
+  const CAND=[500,1000,1500,2000,2500,3000,4000,5000,6000,8000,10000,12000,15000,20000,30000,50000];
+  const q=f=>ps[Math.min(ps.length-1,Math.floor(ps.length*f))];
+  let edges=[]; for(const f of [.2,.4,.6,.8]){ const v=q(f); let best=null; for(const c of CAND){ if(c<=ps[0]||c>ps[ps.length-1]) continue; if(best===null||Math.abs(c-v)<Math.abs(best-v)) best=c; } if(best!==null&&!edges.includes(best)) edges.push(best); }
+  edges.sort((a,b)=>a-b);
+  const f=n=>Number(n).toLocaleString('en-US');
+  const labels=[]; if(!edges.length) labels.push('全部'); else { labels.push(`${f(edges[0]-1)} 以下`); for(let i=1;i<edges.length;i++) labels.push(`${f(edges[i-1])}–${f(edges[i]-1)}`); labels.push(`${f(edges[edges.length-1])} 以上`); }
+  const label=p=>{ p=Number(p)||0; if(!p) return '未標價'; let i=0; while(i<edges.length&&p>=edges[i]) i++; return labels[i]; };
+  return {edges,labels,label};
+}
+const anCritLit=v=>'"='+String(v).replace(/~/g,'~~').replace(/\*/g,'~*').replace(/\?/g,'~?').replace(/"/g,'""')+'"';
+const anCritRef=r=>`"="&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(${r},"~","~~"),"*","~*"),"?","~?")`;
+function anUniq(arr){ const out=[]; arr.forEach(v=>{ if(v!==''&&v!=null&&!out.includes(v)) out.push(v); }); return out; }
+
+function buildAnalysis(wb, ctx){
+  const {qty,meta,pos,anWs,brInfo,brSheets,F,border,fill}=ctx;
+  const PB=anPriceBands();
+  const GEN_ORDER=['男','女','中性'];
+  const shareOK=(typeof SHARE!=='undefined')&&(typeof shareFor==='function');
+  const allSizes=(typeof hoSizes==='function')?hoSizes(ITEMS):anUniq(ITEMS.flatMap(i=>i.sizes));
+  // ---- 1. 隱藏的資料分頁：每個款色 × 尺寸一列 ----
+  const H=wb.addWorksheet(AN_HELPER,{state:'hidden'});
+  const ATTR=['品項鍵','分頁','大類','小品類','性別別','月份','主題','系列','價格帶','色名','新舊款','Icon','尺碼','款號','款色名','零售價','前季尺寸組','預計上市','款色首列','款號首列'];
+  const AC={}; ATTR.forEach((h,k)=>AC[h]=k+1);
+  const B=(brInfo&&brInfo.B)||[];
+  const scopes=[{name:'全部',type:'all'}].concat(B.map((b,k)=>({name:b.name,type:'br',k})));
+  const SC_COLS=['件數','金額','款色件數','款色金額','款色旗標','款號旗標','件數排序','金額排序'];
+  scopes.forEach((s,si)=>{ s.col={}; SC_COLS.forEach((h,j)=>{ s.col[h]=ATTR.length+si*SC_COLS.length+j+1; }); });
+  const hdr=H.getRow(1); ATTR.forEach((h,k)=>hdr.getCell(k+1).value=h); scopes.forEach(s=>SC_COLS.forEach(h=>hdr.getCell(s.col[h]).value=`${s.name}｜${h}`));
+  const rows=[]; const seenStyle=new Set();
+  for(const it of ITEMS){ const p=pos[it.id]; if(!p) continue; it.sizes.forEach((z,j)=>{ if(!p.cols[z]) return; rows.push({it,z,first:j===0||rows.length===0||rows[rows.length-1].it!==it,p}); }); }
+  // first 旗標：每個款色的第一列
+  { let prev=null; rows.forEach(r=>{ r.first=(r.it!==prev); prev=r.it; if(r.first){ const st=String(r.it.style||r.it.id); r.styleFirst=!seenStyle.has(st); seenStyle.add(st); } }); }
+  const N=rows.length+1; // 最後一列
+  const L=c=>colL(c);
+  const RG=c=>`'${AN_HELPER}'!$${L(c)}$2:$${L(c)}$${Math.max(2,N)}`;
+  const brRef=k=>{ if(!brInfo||brInfo.last<5) return null; const sh="'分店配貨'"; const col=L(brInfo.c0+k); return {q:`${sh}!$${col}$5:$${col}$${brInfo.last}`,key:`${sh}!$A$5:$A$${brInfo.last}`,sz:`${sh}!$H$5:$H$${brInfo.last}`}; };
+  rows.forEach((r,i)=>{ const y=i+2, it=r.it; const row=H.getRow(y);
+    const sh=shareOK?shareFor(it):null;
+    const v={'品項鍵':it.id,'分頁':it.sheet,'大類':anG(it.sheet),'小品類':it.cat||it.sheet,'性別別':it.gen||'未標示','月份':it.mon||'未標示','主題':it.theme||'未標示','系列':anS(it),'價格帶':PB.label(it.price),'色名':it.color||'未標示','新舊款':anNewOld(it),'Icon':it.icon||'未標示','尺碼':r.z,'款號':it.style||it.id,'款色名':[it.style,it.zh||it.en,it.color].filter(Boolean).join(' '),'零售價':Number(it.price)||0,'前季尺寸組':sh?sh.k:'','預計上市':it.launch||'未標示','款色首列':r.first?1:0,'款號首列':r.styleFirst&&r.first?1:0};
+    ATTR.forEach(h=>row.getCell(AC[h]).value=v[h]);
+    const P=`${L(AC['零售價'])}${y}`, K=`${L(AC['品項鍵'])}${y}`, Zc=`${L(AC['尺碼'])}${y}`, ST=`${L(AC['款號'])}${y}`;
+    scopes.forEach(s=>{ const c=s.col;
+      let qf; if(s.type==='all') qf=`'${String(r.p.sh).replace(/'/g,"''")}'!${r.p.cols[r.z]}${r.p.row}`; else { const b=brRef(s.k); qf=b?`SUMIFS(${b.q},${b.key},${anCritRef(K)},${b.sz},${anCritRef(Zc)})`:'0'; }
+      row.getCell(c['件數']).value={formula:`N(${qf})`};
+      row.getCell(c['金額']).value={formula:`${P}*${L(c['件數'])}${y}`};
+      const Q=RG(c['件數']), A=RG(c['金額']);
+      row.getCell(c['款色件數']).value=r.first?{formula:`SUMIF(${RG(AC['品項鍵'])},${anCritRef(K)},${Q})`}:0;
+      row.getCell(c['款色金額']).value=r.first?{formula:`SUMIF(${RG(AC['品項鍵'])},${anCritRef(K)},${A})`}:0;
+      row.getCell(c['款色旗標']).value=r.first?{formula:`IF(${L(c['款色件數'])}${y}>0,1,0)`}:0;
+      row.getCell(c['款號旗標']).value=(r.first&&r.styleFirst)?{formula:`IF(SUMIF(${RG(AC['款號'])},${anCritRef(ST)},${Q})>0,1,0)`}:0;
+      row.getCell(c['件數排序']).value=r.first?{formula:`IF(${L(c['款色件數'])}${y}>0,${L(c['款色件數'])}${y}+ROW()/10000000,0)`}:0;
+      row.getCell(c['金額排序']).value=r.first?{formula:`IF(${L(c['款色金額'])}${y}>0,${L(c['款色金額'])}${y}+ROW()/10000000,0)`}:0;
+    });
+  });
+  // ---- 2. 共用畫表 ----
+  const pct='0.0%', num='#,##0';
+  const head=(ws,r,labels,c0=1)=>{ labels.forEach((h,k)=>{ const c=ws.getRow(r).getCell(c0+k); c.value=h; c.font={name:'Arial',size:10,bold:true,color:{argb:'FFFFFFFF'}}; c.fill=fill('FF610E0E'); c.border=border; c.alignment={horizontal:'center',vertical:'middle',wrapText:true}; }); ws.getRow(r).height=28; };
+  const title=(ws,r,t,sub)=>{ const c=ws.getCell(r,1); c.value=t; c.font={...F,bold:true,size:12,color:{argb:'FF610E0E'}}; if(sub){ const d=ws.getCell(r,3); d.value=sub; d.font={...F,color:{argb:'FF6B6B70'}}; } };
+  const lab=(c,t,bold)=>{ c.value=t==null?'':String(t); c.font={...F,bold:!!bold}; c.border=border; c.alignment={vertical:'middle',horizontal:'left',wrapText:true}; };
+  const cellF=(c,f,fmt,bold)=>{ if(f===''){ c.value=null; c.border=border; return; }  c.value=(typeof f==='string')?{formula:f}:f; c.font={...F,bold:!!bold}; c.border=border; if(fmt) c.numFmt=fmt; c.alignment={vertical:'middle',horizontal:typeof f==='string'||typeof f==='number'?'right':'left'}; };
+  const crit=(pairs)=>pairs.map(([col,v])=>`,${RG(AC[col])},${anCritLit(v)}`).join('');
+  const grayZero=(ws,ref,cond)=>ws.addConditionalFormatting({ref,rules:[{type:'expression',formulae:[cond],style:{font:{color:{argb:'FFB0B0B0'}}}}]});
+
+  function buildSheet(ws, s, isTotal){
+    const c=s.col, Q=RG(c['件數']), A=RG(c['金額']), CF=RG(c['款色旗標']), SF=RG(c['款號旗標']);
+    ws.views=[{showGridLines:false}];
+    [26,14,12,12,12,14,12,12,10,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12].forEach((w,k)=>ws.getColumn(k+1).width=w);
+    ws.getCell('A1').value=`${HO_BRAND} 下單分析${isTotal?'':'｜'+s.name}`; ws.getCell('A1').font={name:'Arial',size:16,bold:true,color:{argb:'FF610E0E'}};
+    ws.getCell('A2').value=`${meta.store||''}${meta.oid?'｜'+meta.oid:''}｜匯出 ${fmtTime(new Date().toISOString())}｜金額都是台灣建議售價（零售）。數字都是公式，改品類分頁${B.length?'或分店配貨':''}的數量會自動重算。灰字＝有開但沒下。`; ws.getCell('A2').font={...F,color:{argb:'FF6B6B70'}};
+    let r=4;
+    // A. 整體摘要
+    title(ws,r,'整體摘要'); r++;
+    const offStyles=new Set(ITEMS.map(i=>i.style||i.id)).size, offColors=ITEMS.length, offSku=ITEMS.reduce((t,i)=>t+i.sizes.length,0);
+    const S={};
+    const KPI=[
+      ['總件數',`SUM(${Q})`,num,'tq'],['零售總金額',`SUM(${A})`,num,'ta'],['平均單價',`IF(B5=0,"",B6/B5)`,num],
+      ['下單款數',`SUM(${SF})`,num,'st'],['這季開款數',offStyles,num,'ost'],['選款率（款）',`IF(B9=0,"",B8/B9)`,pct],
+      ['下單款色數',`SUM(${CF})`,num,'co'],['這季開款色數',offColors,num],['選款率（款色）',`IF(B12=0,"",B11/B12)`,pct],
+      ['下單尺寸 SKU 數',`COUNTIF(${Q},">0")`,num],['這季開尺寸 SKU 數',offSku,num],['每款色平均件數',`IF(B11=0,"",B5/B11)`,'#,##0.0'],['每款平均顏色數',`IF(B8=0,"",B11/B8)`,'#,##0.0'],
+      ['下最多的單一款色',`IF(B5=0,"",INDEX(${RG(AC['款色名'])},MATCH(MAX(${RG(c['件數排序'])}),${RG(c['件數排序'])},0)))`,null],
+      ['　這款色件數',`IF(B5=0,"",INT(MAX(${RG(c['件數排序'])})))`,num],['　佔總件數',`IF(B5=0,"",B19/B5)`,pct],
+      ['前 10 款色佔總件數',`IF(B5=0,"",(${Array.from({length:10},(_,k)=>`IFERROR(INT(LARGE(${RG(c['件數排序'])},${k+1})),0)`).join('+')})/B5)`,pct],
+    ];
+    KPI.forEach(([k,f,fmt,key],n)=>{ const y=r+n; const a=ws.getCell(y,1); a.value=k; a.font={...F,bold:true}; a.fill=fill('FFEBEBE8'); a.border=border; cellF(ws.getCell(y,2),f,fmt,true); if(key) S[key]=`$B$${y}`; });
+    r+=KPI.length+2;
+    const TQ=S.tq, TA=S.ta;
+    // 通用表
+    function table(t,sub,dimCol,keys,opt={}){
+      title(ws,r,t,sub); r++;
+      const sizeMode=!!opt.sizeMode;
+      head(ws,r,[opt.label||dimCol,sizeMode?'下單款色數':'款色數',sizeMode?'—':'尺寸數','件數','件數佔比','零售金額','金額佔比','平均單價','件數排名']); r++;
+      const r0=r;
+      keys.forEach(k=>{ const row=ws.getRow(r); const cr=crit([[dimCol,k]]);
+        lab(row.getCell(1),String(k));
+        cellF(row.getCell(2),sizeMode?`COUNTIFS(${RG(AC[dimCol])},${anCritLit(k)},${Q},">0")`:`SUMIFS(${CF}${cr})`,num);
+        cellF(row.getCell(3),sizeMode?'':`COUNTIFS(${RG(AC[dimCol])},${anCritLit(k)},${Q},">0")`,num);
+        cellF(row.getCell(4),`SUMIFS(${Q}${cr})`,num,true);
+        cellF(row.getCell(5),`IF(${TQ}=0,"",D${r}/${TQ})`,pct);
+        cellF(row.getCell(6),`SUMIFS(${A}${cr})`,num);
+        cellF(row.getCell(7),`IF(${TA}=0,"",F${r}/${TA})`,pct);
+        cellF(row.getCell(8),`IF(D${r}=0,"",F${r}/D${r})`,num);
+        r++; });
+      const r1=r-1;
+      keys.forEach((k,n)=>{ const y=r0+n; cellF(ws.getCell(y,9),`IF(D${y}=0,"",RANK(D${y},$D$${r0}:$D$${r1}))`,num); });
+      const tr=ws.getRow(r); tr.getCell(1).value='合計';
+      [2,3,4,6].forEach(cc=>{ if(sizeMode&&cc===3) return; cellF(tr.getCell(cc),`SUM(${L(cc)}${r0}:${L(cc)}${r1})`,num,true); });
+      cellF(tr.getCell(5),`IF(${TQ}=0,"",D${r}/${TQ})`,pct,true); cellF(tr.getCell(7),`IF(${TA}=0,"",F${r}/${TA})`,pct,true); cellF(tr.getCell(8),`IF(D${r}=0,"",F${r}/D${r})`,num,true);
+      for(let cc=1;cc<=9;cc++){ const x=tr.getCell(cc); x.fill=fill('FFEBEBE8'); x.border=border; x.font={...F,bold:true}; }
+      if(keys.length) grayZero(ws,`A${r0}:I${r1}`,`$D${r0}=0`);
+      r+=2;
+    }
+    function cross(t,sub,rowCol,rowKeys,colCol,colKeys,opt={}){
+      title(ws,r,t,sub); r++;
+      const labels=[opt.rowLabel||rowCol]; colKeys.forEach(k=>{ labels.push(`${k} 件數`); if(opt.share) labels.push(`${k} 佔列%`); }); labels.push('合計件數');
+      head(ws,r,labels); r++; const r0=r;
+      rowKeys.forEach(rk=>{ const row=ws.getRow(r); lab(row.getCell(1),String(rk)); let cc=2; const tc=labels.length;
+        colKeys.forEach(ck=>{ cellF(row.getCell(cc),`SUMIFS(${Q}${crit([[rowCol,rk],[colCol,ck]])})`,num); if(opt.share){ cellF(row.getCell(cc+1),`IF($${L(tc)}${r}=0,"",${L(cc)}${r}/$${L(tc)}${r})`,pct); cc+=2; } else cc++; });
+        cellF(row.getCell(tc),`SUMIFS(${Q}${crit([[rowCol,rk]])})`,num,true); r++; });
+      const tr=ws.getRow(r); tr.getCell(1).value='合計'; for(let cc=2;cc<=labels.length;cc++){ const isPct=opt.share&&((cc-2)%2===1)&&cc<labels.length; cellF(tr.getCell(cc),isPct?`IF($${L(labels.length)}${r}=0,"",${L(cc-1)}${r}/$${L(labels.length)}${r})`:`SUM(${L(cc)}${r0}:${L(cc)}${r-1})`,isPct?pct:num,true); }
+      for(let cc=1;cc<=labels.length;cc++){ const x=tr.getCell(cc); x.fill=fill('FFEBEBE8'); x.border=border; x.font={...F,bold:true}; }
+      r+=2;
+    }
+    // B. 性別
+    const gens=anUniq(rowsAttr('性別別')); gens.sort((a,b)=>(GEN_ORDER.indexOf(a)+99)%99-(GEN_ORDER.indexOf(b)+99)%99);
+    table('依性別','',  '性別別',gens,{label:'性別'});
+    const groups=anUniq(rowsAttr('大類'));
+    cross('性別 × 大類','各大類裡男女各下多少件','大類',groups,'性別別',gens,{rowLabel:'大類',share:true});
+    // C. 品類
+    table('依大類','','大類',groups);
+    table('依小品類','排名看件數','小品類',anUniq(rowsAttr('小品類')),{label:'品類'});
+    // D. 月份／上市
+    const mons=anUniq(rowsAttr('月份')); if(mons.filter(v=>v!=='未標示').length&&mons.length>1) table('依月份／交期','看到貨會不會擠在同一個月','月份',mons);
+    const launches=anUniq(rowsAttr('預計上市')); if(launches.filter(v=>v!=='未標示').length&&launches.length>1) table('依預計上市','','預計上市',launches);
+    // E. 主題、系列
+    const themes=anUniq(rowsAttr('主題')); if(themes.filter(v=>v!=='未標示').length&&themes.length>1) table('依主題','','主題',themes);
+    table('依系列','系列來自商品資料「系列：」，沒標的用主題','系列',anUniq(rowsAttr('系列')));
+    // F. 價格帶
+    const bands=(PB.labels||[]).filter(b=>rowsAttr('價格帶').includes(b)); if(rowsAttr('價格帶').includes('未標價')) bands.push('未標價');
+    table('依價格帶','依台灣建議售價分段','價格帶',bands);
+    // G. 尺寸
+    table('依尺寸','女款尺寸排前面','尺碼',allSizes.filter(z=>rowsAttr('尺碼').includes(z)),{label:'尺寸',sizeMode:true});
+    for(const g of groups){ const cats=anUniq(rows.filter(x=>anG(x.it.sheet)===g).map(x=>x.it.cat||x.it.sheet)); const zs=allSizes.filter(z=>rows.some(x=>anG(x.it.sheet)===g&&x.z===z)); if(zs.length<2||g==='配件') continue;
+      title(ws,r,`${g}：品類 × 尺寸佔比`,'每列加起來 100%，灰格是這個品類沒有的尺寸'); r++;
+      head(ws,r,['品類','件數',...zs]); r++;
+      cats.forEach(cat=>{ const row=ws.getRow(r); lab(row.getCell(1),String(cat)); cellF(row.getCell(2),`SUMIFS(${Q}${crit([['大類',g],['小品類',cat]])})`,num,true);
+        zs.forEach((z,j)=>{ const cell=row.getCell(3+j); const has=rows.some(x=>anG(x.it.sheet)===g&&(x.it.cat||x.it.sheet)===cat&&x.z===z);
+          if(!has){ cell.fill=fill('FFD9D9D9'); cell.border=border; return; }
+          cellF(cell,`IF($B${r}=0,"",SUMIFS(${Q}${crit([['大類',g],['小品類',cat],['尺碼',z]])})/$B${r})`,'0%'); });
+        r++; });
+      r++; }
+    if(shareOK){ const ks=anUniq(rowsAttr('前季尺寸組')); if(ks.length){
+      title(ws,r,'尺寸配比 vs 前一季銷售','差異＝本次 − 前一季（百分點）；正數代表這次這個尺寸下得比較重'); r++;
+      for(const k of ks){ const m=SHARE[k]||{}; const zs=Object.keys(m);
+        head(ws,r,[k,'件數',...zs]); r++;
+        const yA=r, yB=r+1, yC=r+2;
+        lab(ws.getCell(yA,1),'本次下單'); cellF(ws.getCell(yA,2),`SUMIFS(${Q}${crit([['前季尺寸組',k]])})`,num,true);
+        lab(ws.getCell(yB,1),'前一季銷售'); lab(ws.getCell(yC,1),'差異');
+        zs.forEach((z,j)=>{ const cc=3+j; cellF(ws.getCell(yA,cc),`IF($B${yA}=0,"",SUMIFS(${Q}${crit([['前季尺寸組',k],['尺碼',z]])})/$B${yA})`,'0%'); cellF(ws.getCell(yB,cc),Number(m[z])||0,'0%'); cellF(ws.getCell(yC,cc),`IF(${L(cc)}${yA}="","",${L(cc)}${yA}-${L(cc)}${yB})`,'+0%;-0%;0%'); });
+        r+=4; } r++; } }
+    // I. 延續款 vs 新款
+    const no=anUniq(rowsAttr('新舊款')); if(no.some(v=>v!=='未標示')) table('延續款 vs 新款','依商品備註判斷','新舊款',no,{label:'類型'});
+    // K. Icon／版型
+    const icons=anUniq(rowsAttr('Icon')); if(icons.filter(v=>v!=='未標示').length&&icons.length>1) table('依 Icon／版型','','Icon',icons,{label:'Icon'});
+    // J. 排行
+    for(const [t,key,isAmt] of [['件數 Top 20 款色','件數排序',false],['金額 Top 20 款色','金額排序',true]]){
+      title(ws,r,t,'改數量後排名會自動更新'); r++; head(ws,r,['款色','排名','件數','件數佔比','零售金額','金額佔比']); r++;
+      const RK=RG(c[key]);
+      for(let k=1;k<=20;k++){ const row=ws.getRow(r); const lg=`LARGE(${RK},${k})`, mt=`MATCH(${lg},${RK},0)`;
+        cellF(row.getCell(1),`IFERROR(IF(${lg}<=0,"",INDEX(${RG(AC['款色名'])},${mt})),"")`); cellF(row.getCell(2),k,num);
+        cellF(row.getCell(3),`IFERROR(IF(${lg}<=0,"",INDEX(${RG(c['款色件數'])},${mt})),"")`,num,!isAmt);
+        cellF(row.getCell(4),`IF(OR(C${r}="",${TQ}=0),"",C${r}/${TQ})`,pct);
+        cellF(row.getCell(5),`IFERROR(IF(${lg}<=0,"",INDEX(${RG(c['款色金額'])},${mt})),"")`,num,isAmt);
+        cellF(row.getCell(6),`IF(OR(E${r}="",${TA}=0),"",E${r}/${TA})`,pct); r++; }
+      r++; }
+    // L. 分店（只在總分析）
+    if(isTotal&&B.length){
+      title(ws,r,'依分店','各分店的詳細分析在「分店配貨」後面的分頁'); r++;
+      head(ws,r,['分店','款色數','尺寸數','件數','件數佔比','零售金額','金額佔比','平均單價','件數排名']); r++; const r0=r;
+      scopes.slice(1).forEach(s2=>{ const row=ws.getRow(r);
+        lab(row.getCell(1),s2.name); cellF(row.getCell(2),`SUM(${RG(s2.col['款色旗標'])})`,num); cellF(row.getCell(3),`COUNTIF(${RG(s2.col['件數'])},">0")`,num);
+        cellF(row.getCell(4),`SUM(${RG(s2.col['件數'])})`,num,true); cellF(row.getCell(5),`IF(${TQ}=0,"",D${r}/${TQ})`,pct);
+        cellF(row.getCell(6),`SUM(${RG(s2.col['金額'])})`,num); cellF(row.getCell(7),`IF(${TA}=0,"",F${r}/${TA})`,pct); cellF(row.getCell(8),`IF(D${r}=0,"",F${r}/D${r})`,num); r++; });
+      scopes.slice(1).forEach((s2,n)=>{ const y=r0+n; cellF(ws.getCell(y,9),`IF(D${y}=0,"",RANK(D${y},$D$${r0}:$D$${r-1}))`,num); });
+      const tr=ws.getRow(r); tr.getCell(1).value='合計'; [4,6].forEach(cc=>cellF(tr.getCell(cc),`SUM(${L(cc)}${r0}:${L(cc)}${r-1})`,num,true));
+      cellF(tr.getCell(5),`IF(${TQ}=0,"",D${r}/${TQ})`,pct,true); cellF(tr.getCell(7),`IF(${TA}=0,"",F${r}/${TA})`,pct,true);
+      for(let cc=1;cc<=9;cc++){ const x=tr.getCell(cc); x.fill=fill('FFEBEBE8'); x.border=border; x.font={...F,bold:true}; }
+      r++; const ck=ws.getCell(r,1); ck.value={formula:`IF(D${r-1}=${TQ},"✓ 各分店加總＝總件數","⚠ 各分店加總和總件數不一樣，請檢查分店配貨")`}; ck.font={...F,color:{argb:'FF6B6B70'}}; r+=2;
+      for(const [t,col,keys] of [['分店 × 大類','大類',groups],['分店 × 性別','性別別',gens]]){
+        title(ws,r,t,'件數；佔列%＝佔該分店的比例'); r++;
+        const labels=['分店']; keys.forEach(k=>{ labels.push(`${k} 件數`); labels.push(`${k} 佔列%`); }); labels.push('合計件數'); head(ws,r,labels); r++; const q0=r; const tc=labels.length;
+        scopes.slice(1).forEach(s2=>{ const row=ws.getRow(r); lab(row.getCell(1),s2.name); let cc=2;
+          keys.forEach(k=>{ cellF(row.getCell(cc),`SUMIFS(${RG(s2.col['件數'])}${crit([[col,k]])})`,num); cellF(row.getCell(cc+1),`IF($${L(tc)}${r}=0,"",${L(cc)}${r}/$${L(tc)}${r})`,pct); cc+=2; });
+          cellF(row.getCell(tc),`SUM(${RG(s2.col['件數'])})`,num,true); r++; });
+        r+=1; }
+    }
+    ws.pageSetup={orientation:'portrait',fitToPage:true,fitToWidth:1,fitToHeight:0};
+  }
+  function rowsAttr(col){ const key={'性別別':x=>x.it.gen||'未標示','大類':x=>anG(x.it.sheet),'小品類':x=>x.it.cat||x.it.sheet,'月份':x=>x.it.mon||'未標示','預計上市':x=>x.it.launch||'未標示','主題':x=>x.it.theme||'未標示','系列':x=>anS(x.it),'價格帶':x=>PB.label(x.it.price),'尺碼':x=>x.z,'前季尺寸組':x=>{ const s=shareOK?shareFor(x.it):null; return s?s.k:''; },'色名':x=>x.it.color||'未標示','新舊款':x=>anNewOld(x.it),'Icon':x=>x.it.icon||'未標示'}[col]; return rows.map(key); }
+  buildSheet(anWs, scopes[0], true);
+  (brSheets||[]).forEach((ws,k)=>buildSheet(ws, scopes[k+1], false));
+  return {scopes,buildSheet};
+}
+// ===== 網頁版下單分析（跟 Excel「下單分析」同一套維度；分店各一個分頁）=====
+function anWebRows(q){ const out=[]; for(const id in (q||{})){ const it=BY[id]; if(!it) continue; for(const z in q[id]){ const n=Number(q[id][z])||0; if(n>0) out.push({it,z,n,amt:n*(Number(it.price)||0)}); } } return out; }
+const AN_DIMS=()=>{ const PB=anPriceBands(); const shareOK=(typeof SHARE!=='undefined')&&(typeof shareFor==='function'); return {
+  性別:x=>x.it.gen||'未標示', 大類:x=>anG(x.it.sheet), 品類:x=>x.it.cat||x.it.sheet, '月份／交期':x=>x.it.mon||'未標示', 預計上市:x=>x.it.launch||'未標示', 主題:x=>x.it.theme||'未標示', 系列:x=>anS(x.it), 價格帶:x=>PB.label(x.it.price), 尺寸:x=>x.z, '延續款 vs 新款':x=>anNewOld(x.it), 'Icon／版型':x=>x.it.icon||'未標示', _share:x=>{ const s=shareOK?shareFor(x.it):null; return s?s.k:''; }, _PB:PB }; };
+function anWebHTML(q, branches, isTotal){
+  const D=AN_DIMS(); const rows=anWebRows(q); const off=ITEMS.map(it=>({it,z:(it.sizes||[])[0]}));
+  const tq=rows.reduce((t,r)=>t+r.n,0), ta=rows.reduce((t,r)=>t+r.amt,0);
+  const pc=(a,b)=>b?(a/b*100).toFixed(1)+'%':'–';
+  if(!tq) return '<div class="ov-empty">還沒有數量。填了尺寸數量後，這裡會出現下單分析。</div>';
+  const itemQ=new Map(), itemA=new Map(); rows.forEach(r=>{ itemQ.set(r.it.id,(itemQ.get(r.it.id)||0)+r.n); itemA.set(r.it.id,(itemA.get(r.it.id)||0)+r.amt); });
+  const styles=new Set([...itemQ.keys()].map(id=>BY[id].style||id)); const offStyles=new Set(ITEMS.map(i=>i.style||i.id)).size;
+  const sku=rows.length, offSku=ITEMS.reduce((t,i)=>t+i.sizes.length,0);
+  const byQ=[...itemQ.entries()].sort((a,b)=>b[1]-a[1]); const top10=byQ.slice(0,10).reduce((t,x)=>t+x[1],0);
+  const nm=it=>[it.style,it.zh||it.en,it.color].filter(Boolean).join(' ');
+  const kpi=(k,v)=>`<div class="kpi"><small>${esc(k)}</small><b>${v}</b></div>`;
+  let h=`<div class="kpis">${kpi('件數',fmt(tq))}${kpi('零售金額 TWD',fmt(ta))}${kpi('平均單價',fmt(Math.round(ta/tq)))}${kpi('款數',`${styles.size}<small style="font-size:12px;color:var(--muted)"> / ${offStyles}（${pc(styles.size,offStyles)}）</small>`)}</div>
+  <div class="kpis">${kpi('款色數',`${itemQ.size}<small style="font-size:12px;color:var(--muted)"> / ${ITEMS.length}（${pc(itemQ.size,ITEMS.length)}）</small>`)}${kpi('尺寸 SKU',`${sku}<small style="font-size:12px;color:var(--muted)"> / ${offSku}</small>`)}${kpi('每款色平均件數',(tq/itemQ.size).toFixed(1))}${kpi('前 10 款色佔件數',pc(top10,tq))}</div>`;
+  const keysOf=(fn,sorter)=>{ const ks=[]; ITEMS.forEach(it=>it.sizes.forEach(z=>{ const k=fn({it,z}); if(k!==''&&!ks.includes(k)) ks.push(k); })); return sorter?ks.sort(sorter):ks; };
+  const table=(title,fn,opt={})=>{ let ks=opt.keys||keysOf(fn); if(opt.skipIfOnly&&ks.filter(k=>k!=='未標示').length<1) return ''; if(opt.needMulti&&ks.length<2) return '';
+    const agg=new Map(ks.map(k=>[k,{q:0,a:0,c:new Set()}])); rows.forEach(r=>{ const k=fn(r); const g=agg.get(k)||agg.set(k,{q:0,a:0,c:new Set()}).get(k); g.q+=r.n; g.a+=r.amt; g.c.add(r.it.id); });
+    const list=[...agg.entries()]; const rank=[...list].filter(x=>x[1].q>0).sort((a,b)=>b[1].q-a[1].q).map(x=>x[0]);
+    return `<div class="ov-sec">${esc(title)}</div><div class="tbl"><table><thead><tr><th>${esc(opt.label||title.replace(/^依/,''))}</th><th class="r">${opt.sizeMode?'下單款色':'款色'}</th><th class="r">件數</th><th class="r">件數佔比</th><th class="r">零售金額</th><th class="r">金額佔比</th><th class="r">平均單價</th><th class="r">排名</th></tr></thead><tbody>${list.map(([k,g])=>`<tr${g.q?'':' style="color:#b0b0b0"'}><td>${esc(k)}</td><td class="r num">${g.c.size}</td><td class="r num">${fmt(g.q)}</td><td class="r num">${pc(g.q,tq)}</td><td class="r num">${fmt(g.a)}</td><td class="r num">${pc(g.a,ta)}</td><td class="r num">${g.q?fmt(Math.round(g.a/g.q)):'–'}</td><td class="r num">${g.q?rank.indexOf(k)+1:''}</td></tr>`).join('')}</tbody></table></div>`; };
+  const GO=['男','女','中性']; const gens=keysOf(D.性別,(a,b)=>((GO.indexOf(a)+99)%99)-((GO.indexOf(b)+99)%99)); const groups=keysOf(D.大類);
+  h+=table('依性別',D.性別,{keys:gens,label:'性別'});
+  // 性別 × 大類
+  h+=`<div class="ov-sec">性別 × 大類</div><div class="tbl"><table><thead><tr><th>大類</th>${gens.map(g=>`<th class="r">${esc(g)}</th><th class="r">佔列%</th>`).join('')}<th class="r">合計</th></tr></thead><tbody>${groups.map(gr=>{ const t=rows.filter(r=>D.大類(r)===gr).reduce((s,r)=>s+r.n,0); return `<tr><td>${esc(gr)}</td>${gens.map(g=>{ const v=rows.filter(r=>D.大類(r)===gr&&D.性別(r)===g).reduce((s,r)=>s+r.n,0); return `<td class="r num">${fmt(v)}</td><td class="r num">${pc(v,t)}</td>`; }).join('')}<td class="r num"><b>${fmt(t)}</b></td></tr>`; }).join('')}</tbody></table></div>`;
+  h+=table('依大類',D.大類,{keys:groups});
+  h+=table('依小品類',D.品類,{label:'品類'});
+  h+=table('依月份／交期',D['月份／交期'],{skipIfOnly:true,needMulti:true,label:'月份'});
+  h+=table('依預計上市',D.預計上市,{skipIfOnly:true,needMulti:true});
+  h+=table('依主題',D.主題,{skipIfOnly:true,needMulti:true});
+  h+=table('依系列',D.系列);
+  h+=table('依價格帶',D.價格帶,{keys:(D._PB.labels||[]).filter(b=>keysOf(D.價格帶).includes(b)).concat(keysOf(D.價格帶).includes('未標價')?['未標價']:[])});
+  const allSizes=(typeof hoSizes==='function')?hoSizes(ITEMS):anUniq(ITEMS.flatMap(i=>i.sizes));
+  h+=table('依尺寸',D.尺寸,{keys:allSizes,label:'尺寸',sizeMode:true});
+  for(const g of groups){ if(g==='配件') continue; const its=ITEMS.filter(it=>anG(it.sheet)===g); const zs=allSizes.filter(z=>its.some(it=>it.sizes.includes(z))); if(zs.length<2) continue; const cats=anUniq(its.map(it=>it.cat||it.sheet));
+    h+=`<div class="ov-sec">${esc(g)}：品類 × 尺寸佔比</div><div class="tbl"><table><thead><tr><th>品類</th><th class="r">件數</th>${zs.map(z=>`<th class="r">${esc(z)}</th>`).join('')}</tr></thead><tbody>${cats.map(c=>{ const rr=rows.filter(r=>anG(r.it.sheet)===g&&(r.it.cat||r.it.sheet)===c); const t=rr.reduce((s,r)=>s+r.n,0); return `<tr${t?'':' style="color:#b0b0b0"'}><td>${esc(c)}</td><td class="r num"><b>${fmt(t)}</b></td>${zs.map(z=>{ const has=its.some(it=>(it.cat||it.sheet)===c&&it.sizes.includes(z)); if(!has) return '<td style="background:#e6e6e6"></td>'; const v=rr.filter(r=>r.z===z).reduce((s,r)=>s+r.n,0); return `<td class="r num">${t?Math.round(v/t*100)+'%':''}</td>`; }).join('')}</tr>`; }).join('')}</tbody></table></div>`; }
+  if(typeof SHARE!=='undefined'){ const ks=keysOf(D._share).filter(Boolean); if(ks.length){ h+=`<div class="ov-sec">尺寸配比 vs 前一季銷售</div>`;
+    h+=ks.map(k=>{ const m=SHARE[k]||{}; const zs=Object.keys(m); const rr=rows.filter(r=>D._share(r)===k); const t=rr.reduce((s,r)=>s+r.n,0); const cur=z=>t?rr.filter(r=>r.z===z).reduce((s,r)=>s+r.n,0)/t:null;
+      return `<div class="tbl" style="margin-bottom:8px"><table><thead><tr><th>${esc(k)}（${fmt(t)} 件）</th>${zs.map(z=>`<th class="r">${esc(z)}</th>`).join('')}</tr></thead><tbody><tr><td>本次下單</td>${zs.map(z=>`<td class="r num">${cur(z)==null?'–':Math.round(cur(z)*100)+'%'}</td>`).join('')}</tr><tr><td>前一季銷售</td>${zs.map(z=>`<td class="r num">${Math.round((m[z]||0)*100)}%</td>`).join('')}</tr><tr><td>差異</td>${zs.map(z=>{ const c=cur(z); if(c==null) return '<td class="r num">–</td>'; const d=Math.round((c-(m[z]||0))*100); return `<td class="r num" style="color:${d>0?'#1f7a3f':d<0?'#b3261e':'inherit'}">${d>0?'+':''}${d}%</td>`; }).join('')}</tr></tbody></table></div>`; }).join(''); } }
+  h+=table('延續款 vs 新款',D['延續款 vs 新款'],{skipIfOnly:true,label:'類型'});
+  h+=table('依 Icon／版型',D['Icon／版型'],{skipIfOnly:true,needMulti:true,label:'Icon'});
+  for(const [t,m] of [['件數 Top 20 款色',itemQ],['金額 Top 20 款色',itemA]]){ const top=[...m.entries()].sort((a,b)=>b[1]-a[1]).slice(0,20);
+    h+=`<div class="ov-sec">${t}</div><div class="tbl"><table><thead><tr><th class="r">#</th><th>款色</th><th class="r">件數</th><th class="r">件數佔比</th><th class="r">零售金額</th><th class="r">金額佔比</th></tr></thead><tbody>${top.map(([id],k)=>{ const q2=itemQ.get(id), a2=itemA.get(id); return `<tr><td class="r num">${k+1}</td><td>${esc(nm(BY[id]))}</td><td class="r num">${fmt(q2)}</td><td class="r num">${pc(q2,tq)}</td><td class="r num">${fmt(a2)}</td><td class="r num">${pc(a2,ta)}</td></tr>`; }).join('')}</tbody></table></div>`; }
+  if(isTotal&&branches&&branches.length){ const bs=branches.map(b=>{ const rr=anWebRows(b.qty); return {name:b.name,rr,q:rr.reduce((s,r)=>s+r.n,0),a:rr.reduce((s,r)=>s+r.amt,0),c:new Set(rr.map(r=>r.it.id)).size}; });
+    const sq=bs.reduce((s,b)=>s+b.q,0); const rk=[...bs].sort((a,b)=>b.q-a.q);
+    h+=`<div class="ov-sec">依分店</div><div class="tbl"><table><thead><tr><th>分店</th><th class="r">款色</th><th class="r">件數</th><th class="r">件數佔比</th><th class="r">零售金額</th><th class="r">金額佔比</th><th class="r">平均單價</th><th class="r">排名</th></tr></thead><tbody>${bs.map(b=>`<tr><td>${esc(b.name)}</td><td class="r num">${b.c}</td><td class="r num">${fmt(b.q)}</td><td class="r num">${pc(b.q,tq)}</td><td class="r num">${fmt(b.a)}</td><td class="r num">${pc(b.a,ta)}</td><td class="r num">${b.q?fmt(Math.round(b.a/b.q)):'–'}</td><td class="r num">${b.q?rk.indexOf(b)+1:''}</td></tr>`).join('')}</tbody></table></div>${sq!==tq?`<div class="msg err" style="margin-top:6px">各分店加總 ${fmt(sq)} 件，和總件數 ${fmt(tq)} 件不一樣，請檢查分店數量。</div>`:''}`;
+    for(const [t,fn,ks] of [['分店 × 大類',D.大類,groups],['分店 × 性別',D.性別,gens]]){ h+=`<div class="ov-sec">${t}</div><div class="tbl"><table><thead><tr><th>分店</th>${ks.map(k=>`<th class="r">${esc(k)}</th><th class="r">佔列%</th>`).join('')}<th class="r">合計</th></tr></thead><tbody>${bs.map(b=>`<tr><td>${esc(b.name)}</td>${ks.map(k=>{ const v=b.rr.filter(r=>fn(r)===k).reduce((s,r)=>s+r.n,0); return `<td class="r num">${fmt(v)}</td><td class="r num">${pc(v,b.q)}</td>`; }).join('')}<td class="r num"><b>${fmt(b.q)}</b></td></tr>`).join('')}</tbody></table></div>`; } }
+  return h; }
+function openAnalysis(q, branches, sub){
+  const brs=(branches||[]).filter(b=>b&&b.name);
+  const tabs=[{name:'總分析',q,total:true}].concat(brs.map(b=>({name:b.name,q:b.qty||{}})));
+  const draw=i=>{ const t=tabs[i]; $('#overlay').innerHTML=`<div class="scrim"><div class="panel" role="dialog" aria-label="下單分析"><div class="phead"><h2>下單分析${sub?`<small style="font-size:13px;font-weight:400;color:var(--muted);margin-left:8px">${esc(sub)}</small>`:''}</h2><button class="btn sm x" data-close>關閉</button></div>
+    ${tabs.length>1?`<div class="acts" style="margin:0 0 10px;flex-wrap:wrap;display:flex;gap:6px">${tabs.map((x,k)=>`<button class="btn sm${k===i?' pri':''}" data-antab="${k}">${esc(x.name)}</button>`).join('')}</div>`:''}
+    <p style="margin:0 0 8px;color:var(--muted);font-size:12px">金額都是台灣建議售價（零售）。灰字＝有開但沒下。Excel 訂單本裡也有同樣的「下單分析」分頁${tabs.length>1?'，每家分店各一頁':''}。</p>
+    ${anWebHTML(t.q, brs, !!t.total)}</div></div>`;
+    $('#overlay').querySelectorAll('[data-antab]').forEach(b=>b.onclick=()=>draw(Number(b.dataset.antab))); };
+  draw(0); }
 const HO_BRAND='2XU H2-27', HO_FILE='2XU_H2-27', HO_KEY='2xu-ho';
 // 交單前檢查：每張有效訂單的明細件數要等於訂單件數（含各分店加總），避免讀到寫入一半的資料
 function handoffCheck(os){ const bad=[]; for(const o of os){ if(o.status==='作廢') continue; const want=Number(o.qty)||0;
@@ -1814,7 +2090,7 @@ async function importBook(file){
         names.forEach((n,k)=>{ let v=row[iZ+1+k]; v=typeof v==='number'?v:parseInt(String(v??'').replace(/[^\d]/g,''),10); if(!(v>0)) return; if(!it.sizes.includes(z)){ bad.push(`${n}：${it.zh||it.en} ${it.color} ${z}`); return; } (branches[k].qty[it.id]=branches[k].qty[it.id]||{})[z]=Math.min(9999,Math.round(v)); }); }
       branches=branches.filter(b=>b.name); if(!branches.length) branches=null; } }
   for(const name of wb.SheetNames){
-    if(name==='總表'||name==='分店配貨') continue;
+    if(name==='總表'||name==='分店配貨'||name==='下單分析'||/^分析-/.test(name)||name.startsWith('_')) continue;
     const rows=rowsOf(name); let h=-1, map={};
     for(let r=0;r<Math.min(rows.length,12)&&h<0;r++){ const m={}; (rows[r]||[]).forEach((v,c)=>{ const t=txt(v); if(t&&!(t in m)) m[t]=c; }); if(('KEY' in m)||(('英文品名' in m)&&('顏色' in m))){ h=r; map=m; } }
     if(h<0) continue;
