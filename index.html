@@ -1468,12 +1468,13 @@ function renderAdmin(){
   <div style="margin-top:12px">${overviewHTML(os.flatMap(o=>o.lines||[]))}</div>
   <div class="section-title">下單分析</div>
   ${anAdminHTML(os)}
-  <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><button class="btn pri" id="a-handoff" ${os.length?'':'disabled'}>一鍵統整交單</button><button class="btn" id="a-csv-all" ${os.length?'':'disabled'}>下載全部明細 CSV</button><button class="btn" id="a-csv-sku" ${os.length?'':'disabled'}>下載款色彙總 CSV</button></div>
+  <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><button class="btn pri" id="a-handoff" ${os.length?'':'disabled'}>一鍵統整交單</button><button class="btn pri" id="a-handoff-an" ${os.length?'':'disabled'}>一鍵統整交單（含分析）</button><button class="btn" id="a-csv-all" ${os.length?'':'disabled'}>下載全部明細 CSV</button><button class="btn" id="a-csv-sku" ${os.length?'':'disabled'}>下載款色彙總 CSV</button></div>
   <div id="admin-msg" style="margin-top:10px"></div>
   <div class="section-title">各經銷商訂單</div>
   ${os.length?'<div class="cards">'+os.map(o=>`<div class="oc"><h3>${esc(o.store)} <span class="num" style="font-weight:400;color:var(--muted);font-size:13px">${esc(o.oid)}</span><span class="pill ${o.status==='已確認'?'ok':''}">${esc(o.status||'已送出')}</span>${o.branches&&o.branches.length?`<span class="pill">連鎖 ${o.branches.length} 店</span>`:''}</h3><div class="sub">${esc(o.contact)}${o.phone?' ・ '+esc(o.phone):''}${o.email?' ・ '+esc(o.email):''} ・ ${fmtTime(o.submittedAt)} ・ ${o.styles} 款色 ・ <b>${fmt(o.qty)}</b> 件${o.note?`<br>備註：${esc(o.note)}`:''}${o.edited?`<br><span style="color:var(--muted)">最後修改：${esc(o.edited)}</span>`:''}</div><div class="acts"><button class="btn sm" data-aedit="${esc(o.uid)}|${esc(o.oid)}">編輯訂單</button><button class="btn sm" data-adet="${esc(o.uid)}|${esc(o.oid)}">${ADET.has(o.oid)?'收起明細':'看明細'}</button><button class="btn sm" data-axls="${esc(o.uid)}|${esc(o.oid)}">Excel</button><button class="btn sm" data-acsv="${esc(o.uid)}|${esc(o.oid)}">CSV</button><button class="btn sm danger" data-adel="${esc(o.uid)}|${esc(o.oid)}">刪除訂單</button>${o.status==='已確認'?'':`<button class="btn sm pri" data-ok="${esc(o.uid)}|${esc(o.oid)}">標記已確認</button>`}</div>${ADET.has(o.oid)?orderDetailHTML(o):''}</div>`).join('')+'</div>':'<div class="msg info">經銷商送出的訂單會即時出現在這裡。把頁面分享給經銷商（Contributor 權限）就能開始收單。</div>'}
   ${aggRows.length?`<div class="section-title">款色彙總</div><div class="tbl"><table><thead><tr><th>分頁</th><th>品名</th><th>顏色</th><th>尺寸分布</th><th class="r">店數</th><th class="r">件數</th></tr></thead><tbody>${aggRows.map(a=>`<tr><td>${esc(a.l.sheet)}</td><td>${esc(a.l.zh||a.l.en)}<div class="code">${esc(a.l.style)} ／ ${esc(a.l.sku)}</div></td><td>${esc(a.l.color)}</td><td class="num" style="font-size:12px">${Object.entries(a.sz).map(([k,v])=>esc(k)+':'+v).join(' ')}</td><td class="r num">${a.stores.size}</td><td class="r num">${a.qty}</td></tr>`).join('')}</tbody></table></div>`:''}`;
   $('#a-handoff').onclick=async()=>{ const b=$('#a-handoff'); b.disabled=true; b.textContent='讀取最新訂單…'; try{ let use=os; if(window.SDR_ADMIN&&window.SDR_ADMIN.list){ use=await window.SDR_ADMIN.list(); } const bad=handoffCheck(use); if(bad.length){ throw new Error('有訂單的明細還沒完整寫進試算表，交單檔先不產生，請等 1～2 分鐘後再按一次：'+bad.join('、')); } b.textContent='整理中…'; const out=await exportHandoff(use); if(out) msg('#admin-msg','ok','交單檔已下載：'+out.map(([t,q,n])=>`${t} ${fmt(q)} 件${n?'（'+n+' 店）':''}`).join('、')+'。'); }catch(e){ msg('#admin-msg','err',e.message||'交單檔產生失敗'); } b.disabled=false; b.textContent='一鍵統整交單'; };
+  $('#a-handoff-an').onclick=async()=>{ const b=$('#a-handoff-an'); b.disabled=true; b.textContent='讀取最新訂單…'; try{ let use=os; if(window.SDR_ADMIN&&window.SDR_ADMIN.list){ use=await window.SDR_ADMIN.list(); } const bad=handoffCheck(use); if(bad.length){ throw new Error('有訂單的明細還沒完整寫進試算表，交單檔先不產生，請等 1～2 分鐘後再按一次：'+bad.join('、')); } b.textContent='整理中…'; const out=await exportHandoff(use,true); if(out) msg('#admin-msg','ok','交單檔（含分析）已下載：'+out.map(([t,q,n])=>`${t} ${fmt(q)} 件${n?'（'+n+' 店）':''}`).join('、')+'。'); }catch(e){ msg('#admin-msg','err',e.message||'交單檔產生失敗'); } b.disabled=false; b.textContent='一鍵統整交單（含分析）'; };
   $('#a-csv-all').onclick=async()=>{ try{ await saveCSV('2XU_H2-27_全部訂單明細.csv',[CSV_HEAD,...os.flatMap(csvRows)]); }catch(e){ if(e?.code!=='declined'&&e?.code!=='cancelled') msg('#admin-msg','err',e.message||'下載未完成'); } };
   $('#a-csv-sku').onclick=async()=>{ const sizesAll=[]; aggRows.forEach(a=>Object.keys(a.sz).forEach(s=>{ if(!sizesAll.includes(s)) sizesAll.push(s); })); try{ await saveCSV('2XU_H2-27_款色彙總.csv',[['分頁','款號','色碼 SKU','英文品名','中文品名','顏色','店數','件數','建議售價(NT$)','零售金額(NT$)',...sizesAll],...aggRows.map(a=>[a.l.sheet,a.l.style,a.l.sku,a.l.en,a.l.zh,a.l.color,a.stores.size,a.qty,a.l.price,a.qty*a.l.price,...sizesAll.map(s=>a.sz[s]||'')])]); }catch(e){ if(e?.code!=='declined'&&e?.code!=='cancelled') msg('#admin-msg','err',e.message||'下載未完成'); } };
   const scope=$('#an-scope'); if(scope) scope.onchange=()=>{ anScope=scope.value; renderAdmin(); };
@@ -1670,6 +1671,7 @@ function anUniq(arr){ const out=[]; arr.forEach(v=>{ if(v!==''&&v!=null&&!out.in
 
 function buildAnalysis(wb, ctx){
   const {qty,meta,pos,anWs,brInfo,brSheets,F,border,fill}=ctx;
+  const U=ctx.unitLabel||'分店', BRSH=ctx.brSheet||'分店配貨', SQ=ctx.staticQty||null;
   const PB=anPriceBands();
   const GEN_ORDER=['男','女','中性'];
   const shareOK=(typeof SHARE!=='undefined')&&(typeof shareFor==='function');
@@ -1690,16 +1692,16 @@ function buildAnalysis(wb, ctx){
   const N=rows.length+1; // 最後一列
   const L=c=>colL(c);
   const RG=c=>`'${AN_HELPER}'!$${L(c)}$2:$${L(c)}$${Math.max(2,N)}`;
-  const brRef=k=>{ if(!brInfo||brInfo.last<5) return null; const sh="'分店配貨'"; const col=L(brInfo.c0+k); return {q:`${sh}!$${col}$5:$${col}$${brInfo.last}`,key:`${sh}!$A$5:$A$${brInfo.last}`,sz:`${sh}!$H$5:$H$${brInfo.last}`}; };
+  const brRef=k=>{ if(!brInfo||brInfo.last<5) return null; const sh=`'${BRSH}'`; const col=L(brInfo.c0+k); return {q:`${sh}!$${col}$5:$${col}$${brInfo.last}`,key:`${sh}!$A$5:$A$${brInfo.last}`,sz:`${sh}!$H$5:$H$${brInfo.last}`}; };
   rows.forEach((r,i)=>{ const y=i+2, it=r.it; const row=H.getRow(y);
     const sh=shareOK?shareFor(it):null;
     const v={'品項鍵':it.id,'分頁':it.sheet,'大類':anG(it.sheet),'小品類':it.cat||it.sheet,'性別別':it.gen||'未標示','月份':it.mon||'未標示','主題':it.theme||'未標示','系列':anS(it),'價格帶':PB.label(it.price),'色名':it.color||'未標示','新舊款':anNewOld(it),'Icon':it.icon||'未標示','尺碼':r.z,'款號':it.style||it.id,'款色名':[it.style,it.zh||it.en,it.color].filter(Boolean).join(' '),'零售價':Number(it.price)||0,'前季尺寸組':sh?sh.k:'','預計上市':it.launch||'未標示','款色首列':r.first?1:0,'款號首列':r.styleFirst&&r.first?1:0};
     ATTR.forEach(h=>row.getCell(AC[h]).value=v[h]);
     const P=`${L(AC['零售價'])}${y}`, K=`${L(AC['品項鍵'])}${y}`, Zc=`${L(AC['尺碼'])}${y}`, ST=`${L(AC['款號'])}${y}`;
     scopes.forEach(s=>{ const c=s.col;
-      let qf; if(s.type==='all') qf=`'${String(r.p.sh).replace(/'/g,"''")}'!${r.p.cols[r.z]}${r.p.row}`; else { const b=brRef(s.k); qf=b?`SUMIFS(${b.q},${b.key},${anCritRef(K)},${b.sz},${anCritRef(Zc)})`:'0'; }
-      row.getCell(c['件數']).value={formula:`N(${qf})`};
-      row.getCell(c['金額']).value={formula:`${P}*${L(c['件數'])}${y}`};
+      let qf; if(SQ) qf=String(SQ(s.type==='all'?-1:s.k,it.id,r.z)||0); else if(s.type==='all') qf=`'${String(r.p.sh).replace(/'/g,"''")}'!${r.p.cols[r.z]}${r.p.row}`; else { const b=brRef(s.k); qf=b?`SUMIFS(${b.q},${b.key},${anCritRef(K)},${b.sz},${anCritRef(Zc)})`:'0'; }
+      if(SQ){ const v=Number(qf)||0; row.getCell(c['件數']).value=v; row.getCell(c['金額']).value=v*(Number(it.price)||0); }
+      else { row.getCell(c['件數']).value={formula:`N(${qf})`}; row.getCell(c['金額']).value={formula:`${P}*${L(c['件數'])}${y}`}; }
       const Q=RG(c['件數']), A=RG(c['金額']);
       row.getCell(c['款色件數']).value=r.first?{formula:`SUMIF(${RG(AC['品項鍵'])},${anCritRef(K)},${Q})`}:0;
       row.getCell(c['款色金額']).value=r.first?{formula:`SUMIF(${RG(AC['品項鍵'])},${anCritRef(K)},${A})`}:0;
@@ -1723,7 +1725,7 @@ function buildAnalysis(wb, ctx){
     ws.views=[{showGridLines:false}];
     [26,14,12,12,12,14,12,12,10,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12].forEach((w,k)=>ws.getColumn(k+1).width=w);
     ws.getCell('A1').value=`${HO_BRAND} 下單分析${isTotal?'':'｜'+s.name}`; ws.getCell('A1').font={name:'Arial',size:16,bold:true,color:{argb:'FF610E0E'}};
-    ws.getCell('A2').value=`${meta.store||''}${meta.oid?'｜'+meta.oid:''}｜匯出 ${fmtTime(new Date().toISOString())}｜金額都是台灣建議售價（零售）。數字都是公式，改品類分頁${B.length?'或分店配貨':''}的數量會自動重算。灰字＝有開但沒下。`; ws.getCell('A2').font={...F,color:{argb:'FF6B6B70'}};
+    ws.getCell('A2').value=`${meta.store||''}${meta.oid?'｜'+meta.oid:''}｜匯出 ${fmtTime(new Date().toISOString())}｜金額都是台灣建議售價（零售）。${SQ?'數字是按下按鈕當下的有效訂單。':`數字都是公式，改品類分頁${B.length?'或分店配貨':''}的數量會自動重算。`}灰字＝有開但沒下。`; ws.getCell('A2').font={...F,color:{argb:'FF6B6B70'}};
     let r=4;
     // A. 整體摘要
     title(ws,r,'整體摘要'); r++;
@@ -1831,8 +1833,8 @@ function buildAnalysis(wb, ctx){
       r++; }
     // L. 分店（只在總分析）
     if(isTotal&&B.length){
-      title(ws,r,'依分店','各分店的詳細分析在「分店配貨」後面的分頁'); r++;
-      head(ws,r,['分店','款色數','尺寸數','件數','件數佔比','零售金額','金額佔比','平均單價','件數排名']); r++; const r0=r;
+      title(ws,r,`依${U}`,`各${U}的詳細分析在後面「分析-」開頭的分頁`); r++;
+      head(ws,r,[U,'款色數','尺寸數','件數','件數佔比','零售金額','金額佔比','平均單價','件數排名']); r++; const r0=r;
       scopes.slice(1).forEach(s2=>{ const row=ws.getRow(r);
         lab(row.getCell(1),s2.name); cellF(row.getCell(2),`SUM(${RG(s2.col['款色旗標'])})`,num); cellF(row.getCell(3),`COUNTIF(${RG(s2.col['件數'])},">0")`,num);
         cellF(row.getCell(4),`SUM(${RG(s2.col['件數'])})`,num,true); cellF(row.getCell(5),`IF(${TQ}=0,"",D${r}/${TQ})`,pct);
@@ -1841,10 +1843,10 @@ function buildAnalysis(wb, ctx){
       const tr=ws.getRow(r); tr.getCell(1).value='合計'; [4,6].forEach(cc=>cellF(tr.getCell(cc),`SUM(${L(cc)}${r0}:${L(cc)}${r-1})`,num,true));
       cellF(tr.getCell(5),`IF(${TQ}=0,"",D${r}/${TQ})`,pct,true); cellF(tr.getCell(7),`IF(${TA}=0,"",F${r}/${TA})`,pct,true);
       for(let cc=1;cc<=9;cc++){ const x=tr.getCell(cc); x.fill=fill('FFEBEBE8'); x.border=border; x.font={...F,bold:true}; }
-      r++; const ck=ws.getCell(r,1); ck.value={formula:`IF(D${r-1}=${TQ},"✓ 各分店加總＝總件數","⚠ 各分店加總和總件數不一樣，請檢查分店配貨")`}; ck.font={...F,color:{argb:'FF6B6B70'}}; r+=2;
-      for(const [t,col,keys] of [['分店 × 大類','大類',groups],['分店 × 性別','性別別',gens]]){
-        title(ws,r,t,'件數；佔列%＝佔該分店的比例'); r++;
-        const labels=['分店']; keys.forEach(k=>{ labels.push(`${k} 件數`); labels.push(`${k} 佔列%`); }); labels.push('合計件數'); head(ws,r,labels); r++; const q0=r; const tc=labels.length;
+      r++; const ck=ws.getCell(r,1); ck.value={formula:`IF(D${r-1}=${TQ},"✓ 各${U}加總＝總件數","⚠ 各${U}加總和總件數不一樣，請檢查${BRSH}")`}; ck.font={...F,color:{argb:'FF6B6B70'}}; r+=2;
+      for(const [t,col,keys] of [[`${U} × 大類`,'大類',groups],[`${U} × 性別`,'性別別',gens]]){
+        title(ws,r,t,`件數；佔列%＝佔該${U}的比例`); r++;
+        const labels=[U]; keys.forEach(k=>{ labels.push(`${k} 件數`); labels.push(`${k} 佔列%`); }); labels.push('合計件數'); head(ws,r,labels); r++; const q0=r; const tc=labels.length;
         scopes.slice(1).forEach(s2=>{ const row=ws.getRow(r); lab(row.getCell(1),s2.name); let cc=2;
           keys.forEach(k=>{ cellF(row.getCell(cc),`SUMIFS(${RG(s2.col['件數'])}${crit([[col,k]])})`,num); cellF(row.getCell(cc+1),`IF($${L(tc)}${r}=0,"",${L(cc)}${r}/$${L(tc)}${r})`,pct); cc+=2; });
           cellF(row.getCell(tc),`SUM(${RG(s2.col['件數'])})`,num,true); r++; });
@@ -1915,6 +1917,21 @@ function openAnalysis(q, branches, sub){
     ${anWebHTML(t.q, brs, !!t.total)}</div></div>`;
     $('#overlay').querySelectorAll('[data-antab]').forEach(b=>b.onclick=()=>draw(Number(b.dataset.antab))); };
   draw(0); }
+// ===== 一鍵統整交單（含分析）：交單檔後面加「下單分析」＋每家客戶一頁 =====
+function addHandoffAnalysis(wb, os){
+  const units=hoUnits(os).filter(u=>Object.values(u.q).some(r=>Object.values(r).some(v=>v>0)));
+  if(!units.length) return;
+  const F={name:'Arial',size:10};
+  const thin={style:'thin',color:{argb:'FFBFBFBF'}}; const border={top:thin,left:thin,bottom:thin,right:thin};
+  const fill=c=>({type:'pattern',pattern:'solid',fgColor:{argb:c}});
+  const pos={}; ITEMS.forEach(it=>{ pos[it.id]={sh:'',row:0,cols:Object.fromEntries(it.sizes.map(z=>[z,'X']))}; });
+  const staticQty=(k,id,z)=>{ if(k<0) return units.reduce((t,u)=>t+(Number((u.q[id]||{})[z])||0),0); return Number(((units[k]||{}).q[id]||{})[z])||0; };
+  const anWs=wb.addWorksheet('下單分析',{views:[{showGridLines:false}]});
+  const used=new Set(wb.worksheets.map(w=>w.name));
+  const brSheets=units.map(u=>wb.addWorksheet(anSafeSheet('分析-'+u.label,used),{views:[{showGridLines:false}]}));
+  const nOrd=os.filter(o=>o.status!=='作廢').length;
+  buildAnalysis(wb,{qty:{},meta:{store:`全部有效訂單 ${nOrd} 張、${units.length} 家客戶`},pos,anWs,brInfo:{B:units.map(u=>({name:u.label})),c0:9,cP:0,last:0,tot:0},brSheets,F,border,fill,unitLabel:'客戶',staticQty});
+}
 const HO_BRAND='2XU H2-27', HO_FILE='2XU_H2-27', HO_KEY='2xu-ho';
 // 交單前檢查：每張有效訂單的明細件數要等於訂單件數（含各分店加總），避免讀到寫入一半的資料
 function handoffCheck(os){ const bad=[]; for(const o of os){ if(o.status==='作廢') continue; const want=Number(o.qty)||0;
@@ -2041,10 +2058,10 @@ async function buildHandoff(os){
   sum.views=[{state:'frozen',ySplit:H0,showGridLines:false}];
   return {wb,out};
 }
-async function exportHandoff(os){
-  const {wb,out}=await buildHandoff(os); const buf=await wb.xlsx.writeBuffer();
+async function exportHandoff(os,withAn){
+  const {wb,out}=await buildHandoff(os); if(withAn) addHandoffAnalysis(wb,os); const buf=await wb.xlsx.writeBuffer();
   const d=new Date(), ymd=`${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}`;
-  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([buf])); a.download=`${HO_FILE}_交單彙整_${ymd}.xlsx`; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); },3000);
+  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([buf])); a.download=`${HO_FILE}_交單彙整${withAn?'_含分析':''}_${ymd}.xlsx`; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); },3000);
   return out;
 }
 function chooseExport(){ return new Promise(res=>{ const d=document.createElement('div'); d.className='scrim'; d.style.zIndex=60;
