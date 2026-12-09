@@ -102,6 +102,10 @@
 .szb img{display:block;max-width:100%;max-height:calc(92vh - 50px);object-fit:contain;margin:0 auto}
 .szc{padding:6px 4px 0;font-size:13px;color:#1c2333}
 .szx{position:absolute;top:8px;right:8px;z-index:2;border:0;width:32px;height:32px;border-radius:50%;background:rgb(0 0 0 / .55);color:#fff;font-size:18px;line-height:1;cursor:pointer}
+
+#overlay.zbig .zm{width:98vw!important;height:96vh!important;max-width:98vw!important;max-height:96vh!important;border-radius:6px}
+#overlay.zbig .zm-img img{padding:4px}
+@media (max-width:640px){#overlay.zbig .zm{width:100vw!important;height:100dvh!important;max-width:100vw!important;max-height:100dvh!important;border-radius:0}}
 </style>
 <title>2XU H2-27 正式訂貨</title>
 <link rel="icon" type="image/svg+xml" href="https://emerswhl-restock.surge.sh/favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="https://emerswhl-restock.surge.sh/brand/favicon-32.png"><link rel="shortcut icon" href="https://emerswhl-restock.surge.sh/brand/favicon.ico"><link rel="apple-touch-icon" href="https://emerswhl-restock.surge.sh/brand/apple-touch-icon.png">
@@ -841,7 +845,10 @@ function picHTML(it){
 let LB=null;
 // 放大檢視：右下角 縮小／比例／放大／下載（2026-12-03 DSG 首做，12-09 同步各站）。放大後可拖曳、滾輪縮放、雙擊放大／還原
 const ZM={s:1,x:0,y:0};
-function zmTools(){ return `<div class="zm-tools"><button type="button" data-zm="out" aria-label="縮小" title="縮小">－</button><button type="button" class="lv" data-zm="reset" title="還原">100%</button><button type="button" data-zm="in" aria-label="放大" title="放大">＋</button><button type="button" class="dl" data-zm="dl" title="下載這張圖">⤓ 下載</button></div>`; }
+function zmTools(){ return `<div class="zm-tools"><button type="button" data-zm="out" aria-label="縮小" title="縮小">－</button><button type="button" class="lv" data-zm="reset" title="還原">100%</button><button type="button" data-zm="in" aria-label="放大" title="放大">＋</button><button type="button" class="dl" data-zm="dl" title="下載這張圖">⤓ 下載</button><button type="button" class="dl" data-zm="big" title="整張圖放大到整個畫面">${zmIsBig()?'↙ 還原大小':'⛶ 整張放大'}</button></div>`; }
+function zmIsBig(){ const o=document.getElementById('overlay'); return !!(o&&o.classList.contains('zbig')); }
+// 整張放大（2026-12-09 Marc）：放大視窗撐滿畫面，看整張圖；跟細節放大（＋／滾輪）分開
+function zmBig(on){ const o=document.getElementById('overlay'); if(!o) return; const v=on===undefined?!o.classList.contains('zbig'):!!on; o.classList.toggle('zbig',v); const b=o.querySelector('.zm-tools [data-zm="big"]'); if(b) b.textContent=v?'↙ 還原大小':'⛶ 整張放大'; if(typeof zmReset==='function') zmReset(); }
 function zmApply(){ const zi=document.querySelector('#overlay .zm-img'); if(!zi) return; const im=zi.querySelector('img'); if(!im) return; if(ZM.s<=1){ ZM.x=0; ZM.y=0; } im.style.transform=ZM.s>1?`translate(${ZM.x}px,${ZM.y}px) scale(${ZM.s})`:''; zi.classList.toggle('zoomed',ZM.s>1); const lv=zi.querySelector('.zm-tools .lv'); if(lv) lv.textContent=Math.round(ZM.s*100)+'%'; }
 function zmReset(){ ZM.s=1; ZM.x=0; ZM.y=0; zmApply(); }
 function zmSet(v){ ZM.s=Math.min(5,Math.max(1,Math.round(v*100)/100)); zmApply(); }
@@ -855,7 +862,7 @@ async function zmDownload(){ const im=document.querySelector('#overlay .zm-img i
   document.addEventListener('pointerup',()=>{ if(!drag) return; drag=null; const zi=document.querySelector('#overlay .zm-img'); if(zi) zi.classList.remove('drag'); });
   document.addEventListener('wheel',e=>{ const zi=e.target.closest('#overlay .zm-img'); if(!zi) return; e.preventDefault(); zmSet(ZM.s*(e.deltaY<0?1.15:1/1.15)); },{passive:false});
   document.addEventListener('dblclick',e=>{ if(!e.target.closest('#overlay .zm-img')||e.target.closest('.zm-tools,.zm-arrow')) return; ZM.s>1?zmReset():zmSet(2.5); }); }
-function openLB(id,kind,ev){ const it=BY[id]; if(!lbList(it,kind).length) kind=['doll','prod','photo'].find(k=>lbList(it,k).length)||'doll'; LB={id,kind,i:0,ox:ev?ev.clientX:null,oy:ev?ev.clientY:null}; renderLB(true); zmReset(); }
+function openLB(id,kind,ev){ const it=BY[id]; if(!lbList(it,kind).length) kind=['doll','prod','photo'].find(k=>lbList(it,k).length)||'doll'; LB={id,kind,i:0,ox:ev?ev.clientX:null,oy:ev?ev.clientY:null}; zmBig(false); renderLB(true); zmReset(); }
 // 實體圖放大：圖片區高度沿用娃娃圖圖框高度（min(76vh,620px)），照片 contain 填滿高度；視窗寬度依照片比例收窄貼合（上下左右只留 8px 內距），
 // 最窄 300px 讓標題列／切換鈕／借圖說明可讀（文字換行），最寬 min(94vw,960px)；寬度不夠（手機）時改縮視窗高度貼合。用照片原始寬高（rp.js）同步計算，切換不閃動。直接用 2000px 原檔由瀏覽器縮小
 function fitPhoto(){ const z=document.querySelector('#overlay .zm'); if(!z) return; const zi=z.querySelector('.zm-img');
@@ -1136,7 +1143,7 @@ $('#list').addEventListener('click',e=>{
 });
 $('#overlay').addEventListener('click',e=>{
   const zb=e.target.closest('[data-zm]');
-  if(LB && zb){ const v=zb.dataset.zm; if(v==='in') zmSet(ZM.s*1.5); else if(v==='out') zmSet(ZM.s/1.5); else if(v==='reset') zmReset(); else if(v==='dl') zmDownload(); return; }
+  if(LB && zb){ const v=zb.dataset.zm; if(v==='in') zmSet(ZM.s*1.5); else if(v==='out') zmSet(ZM.s/1.5); else if(v==='reset') zmReset(); else if(v==='dl') zmDownload(); else if(v==='big') zmBig(); return; }
   const a=e.target.closest('[data-lb]');
   const k=e.target.closest('[data-lbk]');
   if(LB && k){ LB.kind=k.dataset.lbk; LB.i=0; renderLB(false); return; }
