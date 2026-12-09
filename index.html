@@ -561,6 +561,89 @@ tfoot td{font-weight:700;background:var(--sunk)}
 .sz .pct.heat,.mx thead th .pct.heat{font-family:var(--f-body);font-size:11.5px;font-weight:400;font-variant-numeric:tabular-nums;letter-spacing:.02em;-webkit-font-smoothing:antialiased}
 .pct.heat b{font-weight:400}
 </style>
+<!--WHL-MOBILE-START--><style id="whl-mobile">
+/* ===== EMERS WHL 手機版優化（brand order sites）v1 ===== 只在 ≤760px 生效；桌機不變；顏色全部沿用各品牌變數 */
+@media (max-width:760px){
+  /* 1. 抬頭：縮小 LOGO／標題，四個分頁排成一整列不換行 */
+  .mast .wrap{padding-block:8px;gap:6px 10px}
+  .brand{gap:8px}
+  .brand .whl-logo{height:21px}
+  .brand .whl-sep{height:18px}
+  .brand b{font-size:20px}
+  .brand span{font-size:15px}
+  .brand em{font-size:12px}
+  .views{margin-left:0;width:100%;gap:2px;padding:2px}
+  .views button{flex:1 1 auto;padding:0 6px;min-height:36px;font-size:12.5px;white-space:nowrap;line-height:1.2}
+
+  /* 2. 篩選列：預設收合；展開時最高不超過螢幕，裡面自己捲動；系列改單行橫向捲動 */
+  .rail-bar{min-height:46px;padding-block:5px;gap:8px}
+  .rail-sum{font-size:11.5px;line-height:1.3}
+  .rail-sum b{font-size:13.5px}
+  .rail-tg{min-height:36px;padding:0 13px;font-size:13px}
+  .rail-body{max-height:calc(100dvh - 46px - 96px - env(safe-area-inset-top,0px));overflow-y:auto;overscroll-behavior:contain;padding-bottom:10px;gap:6px}
+  .rail-body .row2{order:-1;gap:6px}
+  .rail-body .row2 .search{flex:1 1 100%;min-height:40px;font-size:16px}
+  .rail-body .row2 .toggle{padding:6px 10px;font-size:12.5px}
+  #tabs.tabs{flex-wrap:nowrap;overflow-x:auto;gap:6px;padding-bottom:2px;scrollbar-width:none}
+  #tabs.tabs::-webkit-scrollbar{display:none}
+  #tabs .tab{flex:none;min-height:34px;padding:4px 11px;font-size:12.5px}
+  .seg .sg{padding:7px 12px;min-height:34px}
+  .ct{padding:5px 10px}
+
+  /* 3. 底部合計列：從 133px 縮到約 80px（統計一行、四個按鈕一排不換行） */
+  .tally .wrap{padding-block:7px;gap:4px 14px}
+  .tally .stat{flex-direction:row;align-items:baseline;gap:5px}
+  .tally .stat small{font-size:11px}
+  .tally .stat b{font-size:15px}
+  .tally .act{gap:6px}
+  .tally .act .btn{flex:1 1 auto;padding:0 6px;min-height:38px;font-size:13px;white-space:nowrap;letter-spacing:0;line-height:1}
+  .tally .act .btn.pri{flex:1.5 1 auto}
+  main#list{padding-bottom:104px}
+
+  /* 4. 表單與按鈕：輸入框 16px（iOS 不會自動放大）、小按鈕加高到好按 */
+  .fld input,.fld textarea,.fld select,.acct input{font-size:16px}
+  .fld input,.fld select{min-height:40px}
+  .dealer{gap:8px;padding-block:10px}
+  .btn.sm{min-height:36px;padding:6px 12px;font-size:13px}
+  .xlbar{gap:6px;padding-bottom:10px}
+  .chaintg input{width:20px;height:20px}
+
+  /* 5. 商品卡：縮小圖片與間距，尺寸格填滿一列 */
+  .item{padding:8px;gap:8px 10px;grid-template-columns:84px minmax(0,1fr)}
+  .pic{width:84px}
+  .t1 h3,.en{font-size:14px}
+  .sizes{gap:4px 3px;justify-content:flex-start}
+  .sz input{width:44px;height:38px;font-size:15px}
+  .sz .pct{width:44px}
+  .list{gap:6px}
+  .group{margin-top:14px}
+  .ghead h2{font-size:19px}
+
+  /* 6. 下單總覽／側滑面板：KPI 三格一排、圓餅縮小、面板邊距縮小 */
+  .kpis{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .kpi{padding:8px 10px}
+  .kpi b{font-size:17px}
+  .panel{padding-left:12px!important;padding-right:12px!important}
+  .panel h2{font-size:21px}
+  .panel .ov-top svg{width:116px;height:116px}
+  .ov-card{padding:10px}
+  /* 7. 季節簡介：主視覺與主題卡縮小 */
+  .sintro h2{font-size:24px}
+  .sintro p{font-size:14.5px;line-height:1.7}
+  .sth{padding:10px 12px}
+  .sth h3{font-size:19px}
+  .sth p{font-size:14px;line-height:1.7}
+  .sthi{height:76px}
+}
+
+</style><script>
+/* 手機版：第一次進來預設把篩選列收合（使用者展開／收合過就照他的選擇） */
+(function(){var mq=matchMedia('(max-width:760px)');
+ function init(){if(!mq.matches)return;var tg=document.getElementById('railTg'),r=document.getElementById('rail');if(!tg||!r)return;var sv=null;try{sv=sessionStorage.getItem('railFold')}catch(e){}
+  if(sv===null&&!r.classList.contains('folded'))tg.click();}
+ if(document.readyState==='complete')setTimeout(init,0);else window.addEventListener('load',function(){setTimeout(init,0)});})();
+
+</script><!--WHL-MOBILE-END-->
 </head>
 <body>
 
