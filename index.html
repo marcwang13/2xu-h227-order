@@ -65,6 +65,43 @@
   .ct small{display:none}
   .crumb{display:none}
 }
+
+.zm-img{overflow:hidden;touch-action:none;position:relative}
+.zm-img img{transition:transform .15s ease;transform-origin:50% 50%}
+.zm-img.zoomed img{cursor:grab;transition:none}.zm-img.zoomed.drag img{cursor:grabbing}
+.zm-tools{position:absolute;right:10px;bottom:10px;z-index:3;display:flex;gap:6px}
+.zm-tools button{border:0;min-width:34px;height:34px;padding:0 10px;border-radius:17px;background:rgb(17 17 17 / .72);color:#fff;font-size:16px;line-height:1;display:inline-flex;align-items:center;justify-content:center;gap:4px;box-shadow:0 2px 8px rgb(0 0 0 / .25);cursor:pointer}
+.zm-tools button:hover{background:rgb(17 17 17 / .9)}.zm-tools button.dl{font-size:12.5px;font-weight:600}
+.zm-tools .lv{min-width:46px;font-size:12px;font-variant-numeric:tabular-nums}
+/* 季節商品資訊 */
+.story h3{margin:18px 0 6px;font-family:var(--f-disp);font-size:18px;letter-spacing:.05em;font-weight:700}
+.story .lead{margin:0;font-size:14px;line-height:1.7}
+.story .snote{margin:0 0 8px;font-size:12px;color:var(--muted)}
+.story .tbl{overflow-x:auto}
+.story table{border-collapse:collapse;width:100%;font-size:12.5px;background:var(--surface)}
+.story th,.story td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.story th{background:var(--sunk);font-weight:600;white-space:nowrap}
+.story td:first-child{white-space:nowrap}
+.story .scards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.story .scard{border:1px solid var(--line);border-radius:var(--r);background:var(--surface);padding:10px 12px;min-width:0}
+.story .scard h4{margin:0 0 4px;font-size:13px;color:var(--acc,var(--fg))}
+.story .scard ul{margin:0;padding-left:16px;font-size:12.5px;line-height:1.6}
+.story .sfoot{margin:16px 0 0;font-size:12px;color:var(--muted)}
+@media (max-width:640px){.story .scards{grid-template-columns:1fr}}
+/* 季節商品資訊圖文 */
+.story .scard{min-width:0}
+.story .sgal{display:flex;gap:6px;overflow-x:auto;margin:2px 0 8px;padding-bottom:2px}
+.story .sgi{flex:none;height:78px;padding:0;border:1px solid var(--line);border-radius:3px;background:#fff;cursor:zoom-in;overflow:hidden}
+.story .sgi img{display:block;height:100%;width:auto}
+.story .sgp{flex:none;width:96px;padding:0 0 4px;border:1px solid var(--line);border-radius:3px;background:#fff;cursor:zoom-in;overflow:hidden;font:inherit;font-size:11px;line-height:1.35;color:#555;text-align:center}
+.story .sgp img{display:block;width:100%;height:84px;object-fit:contain;background:#fff;margin-bottom:3px}
+.story .sgp span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;padding:0 4px}
+.story .sgi:hover,.story .sgp:hover{border-color:var(--acc,var(--fg))}
+.szm{position:fixed;inset:0;z-index:200;background:rgba(10,12,18,.82);display:flex;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
+.szb{position:relative;max-width:min(1300px,96vw);max-height:92vh;background:#fff;border-radius:4px;padding:8px;cursor:default;display:flex;flex-direction:column}
+.szb img{display:block;max-width:100%;max-height:calc(92vh - 50px);object-fit:contain;margin:0 auto}
+.szc{padding:6px 4px 0;font-size:13px;color:#1c2333}
+.szx{position:absolute;top:8px;right:8px;z-index:2;border:0;width:32px;height:32px;border-radius:50%;background:rgb(0 0 0 / .55);color:#fff;font-size:18px;line-height:1;cursor:pointer}
 </style>
 <title>2XU H2-27 正式訂貨</title>
 <link rel="icon" type="image/svg+xml" href="https://emerswhl-restock.surge.sh/favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="https://emerswhl-restock.surge.sh/brand/favicon-32.png"><link rel="shortcut icon" href="https://emerswhl-restock.surge.sh/brand/favicon.ico"><link rel="apple-touch-icon" href="https://emerswhl-restock.surge.sh/brand/apple-touch-icon.png">
@@ -264,6 +301,19 @@ main{padding-block:12px}
 .sgrp{border:1.5px solid color-mix(in srgb,var(--acc) 50%,var(--line));border-radius:var(--r);background:var(--surface);overflow:hidden}
 .sg-h{padding:10px 12px;display:flex;flex-direction:column;gap:4px;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--acc-soft) 45%,var(--surface))}
 .sg-h .ref{margin-top:4px}
+.sg-h{position:relative}
+.pblk{position:absolute;top:10px;right:12px;text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:1px;padding-left:14px;border-left:1px solid var(--line)}
+.pblk small{font-size:11px;color:var(--muted)}
+.pblk b{font-family:var(--f-mono);font-size:24px;font-weight:600;line-height:1.15;color:var(--fg);letter-spacing:-.01em}
+.pblk.tbd b{font-size:16px;color:var(--warn)}
+.sg-h>.t1,.sg-h>.meta,.sg-h>.code{padding-right:190px}
+.pbig{font-size:20px;font-weight:600}
+.subamt{margin-left:8px;font-family:var(--f-mono);color:var(--fg);font-weight:600;font-size:13px}
+.sg-tot{display:flex;justify-content:flex-end;gap:14px;padding:8px 14px;font-size:12px;color:var(--muted)}
+.sg-tot:empty{display:none}
+.sg-tot b{color:var(--fg)}
+.sg-tot .mono{font-family:var(--f-mono)}
+@media (max-width:760px){.pblk{position:static;align-items:flex-start;border-left:0;padding-left:0;order:-1}.pblk b{font-size:20px}.sg-h>.t1,.sg-h>.meta,.sg-h>.code{padding-right:0}}
 .tag.sgn{background:var(--acc-soft);color:var(--acc);font-weight:600}
 .sgrp .item.row{border:0;border-radius:0;border-bottom:1px solid var(--line);padding:10px 12px}
 .sgrp .item.row:last-child{border-bottom:0}
@@ -518,6 +568,7 @@ tfoot td{font-weight:700;background:var(--sunk)}
       <button id="v-order" aria-pressed="true">下單</button>
       <button id="v-mine" aria-pressed="false">我的訂單</button>
       <button id="v-admin" aria-pressed="false" hidden>訂單彙整</button>
+      <button id="v-story" type="button">季節商品資訊</button>
     </nav>
   </div>
 </header>
@@ -662,6 +713,7 @@ tfoot td{font-weight:700;background:var(--sunk)}
 })();
 </script>
 <script src="data.js?v=20261123h"></script>
+<script src="story.js?v=20261209a"></script>
 <script src="imgs.js?v=20261123h"></script>
 <script src="rp.js?v=20261123h"></script>
 <script src="of.js?v=20261123h"></script>
@@ -787,7 +839,23 @@ function picHTML(it){
   return `<img src="${h?big(h):src}" alt="${esc(it.en+' '+it.color)}" data-zoom="${h===pr[0]&&pr.length?'prod':h===it.doll?'doll':'photo'}" loading="lazy" decoding="async"${fb}${pc}>${sw}`;
 }
 let LB=null;
-function openLB(id,kind,ev){ const it=BY[id]; if(!lbList(it,kind).length) kind=['doll','prod','photo'].find(k=>lbList(it,k).length)||'doll'; LB={id,kind,i:0,ox:ev?ev.clientX:null,oy:ev?ev.clientY:null}; renderLB(true); }
+// 放大檢視：右下角 縮小／比例／放大／下載（2026-12-03 DSG 首做，12-09 同步各站）。放大後可拖曳、滾輪縮放、雙擊放大／還原
+const ZM={s:1,x:0,y:0};
+function zmTools(){ return `<div class="zm-tools"><button type="button" data-zm="out" aria-label="縮小" title="縮小">－</button><button type="button" class="lv" data-zm="reset" title="還原">100%</button><button type="button" data-zm="in" aria-label="放大" title="放大">＋</button><button type="button" class="dl" data-zm="dl" title="下載這張圖">⤓ 下載</button></div>`; }
+function zmApply(){ const zi=document.querySelector('#overlay .zm-img'); if(!zi) return; const im=zi.querySelector('img'); if(!im) return; if(ZM.s<=1){ ZM.x=0; ZM.y=0; } im.style.transform=ZM.s>1?`translate(${ZM.x}px,${ZM.y}px) scale(${ZM.s})`:''; zi.classList.toggle('zoomed',ZM.s>1); const lv=zi.querySelector('.zm-tools .lv'); if(lv) lv.textContent=Math.round(ZM.s*100)+'%'; }
+function zmReset(){ ZM.s=1; ZM.x=0; ZM.y=0; zmApply(); }
+function zmSet(v){ ZM.s=Math.min(5,Math.max(1,Math.round(v*100)/100)); zmApply(); }
+async function zmDownload(){ const im=document.querySelector('#overlay .zm-img img'); if(!im||!LB) return; const it=BY[LB.id]||{}; const src=im.currentSrc||im.src;
+  const n=LB.kind==='doll'?'款式圖':(LB.kind==='prod'?'商品圖':'實體圖')+((LB.i||0)>0?'_'+(LB.i+1):''); const name=`${it.sku||it.id||'image'}_${n}.jpg`;
+  try{ const r=await fetch(src); if(!r.ok) throw 0; const b=await r.blob(); const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download=name; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); },3000); }
+  catch(e){ window.open(src,'_blank','noopener'); } }
+{ let drag=null;
+  document.addEventListener('pointerdown',e=>{ const zi=e.target.closest('#overlay .zm-img.zoomed'); if(!zi||e.target.closest('.zm-tools')) return; drag={x:e.clientX,y:e.clientY,ox:ZM.x,oy:ZM.y}; zi.classList.add('drag'); e.preventDefault(); });
+  document.addEventListener('pointermove',e=>{ if(!drag) return; ZM.x=drag.ox+(e.clientX-drag.x); ZM.y=drag.oy+(e.clientY-drag.y); zmApply(); });
+  document.addEventListener('pointerup',()=>{ if(!drag) return; drag=null; const zi=document.querySelector('#overlay .zm-img'); if(zi) zi.classList.remove('drag'); });
+  document.addEventListener('wheel',e=>{ const zi=e.target.closest('#overlay .zm-img'); if(!zi) return; e.preventDefault(); zmSet(ZM.s*(e.deltaY<0?1.15:1/1.15)); },{passive:false});
+  document.addEventListener('dblclick',e=>{ if(!e.target.closest('#overlay .zm-img')||e.target.closest('.zm-tools,.zm-arrow')) return; ZM.s>1?zmReset():zmSet(2.5); }); }
+function openLB(id,kind,ev){ const it=BY[id]; if(!lbList(it,kind).length) kind=['doll','prod','photo'].find(k=>lbList(it,k).length)||'doll'; LB={id,kind,i:0,ox:ev?ev.clientX:null,oy:ev?ev.clientY:null}; renderLB(true); zmReset(); }
 // 實體圖放大：圖片區高度沿用娃娃圖圖框高度（min(76vh,620px)），照片 contain 填滿高度；視窗寬度依照片比例收窄貼合（上下左右只留 8px 內距），
 // 最窄 300px 讓標題列／切換鈕／借圖說明可讀（文字換行），最寬 min(94vw,960px)；寬度不夠（手機）時改縮視窗高度貼合。用照片原始寬高（rp.js）同步計算，切換不閃動。直接用 2000px 原檔由瀏覽器縮小
 function fitPhoto(){ const z=document.querySelector('#overlay .zm'); if(!z) return; const zi=z.querySelector('.zm-img');
@@ -813,8 +881,8 @@ function renderLB(anim){
   const cnt=(isP&&ph.length>1)?`<span class="zm-count">${LB.i+1}/${ph.length}</span>`:'';
   const style=(anim&&LB.ox!=null)?` style="transform-origin:${LB.ox}px ${LB.oy}px"`:'';
   const existing=document.querySelector('#overlay .zm');
-  if(existing && !anim){ existing.className='zm '+(isP?'photo':'doll'); const zi=existing.querySelector('.zm-img'); zi.innerHTML=img; existing.querySelector('.zm-nav').innerHTML=arrows; existing.querySelector('.zm-bar').innerHTML=`<span class="nm">${esc(it.zh||it.en)} ・ ${esc(it.color)}</span>${cap}${cnt}${tabs}`; fitPhoto(); return; }
-  $('#overlay').innerHTML=`<div class="zm-scrim" data-close><div class="zm ${isP?'photo':'doll'}" role="dialog" aria-label="商品圖片"${style}><button class="zm-x" data-close aria-label="關閉">×</button><div class="zm-img">${img}</div><div class="zm-nav">${arrows}</div>${(it.rpBorrow&&LB.kind==='photo')?`<div class="zm-note">${esc(it.rpBorrow)}</div>`:''}<div class="zm-bar"><span class="nm">${esc(it.zh||it.en)} ・ ${esc(it.color)}</span>${cap}${cnt}${tabs}</div></div></div>`;
+  if(existing && !anim){ existing.className='zm '+(isP?'photo':'doll'); const zi=existing.querySelector('.zm-img'); zi.innerHTML=img+zmTools(); zmReset(); existing.querySelector('.zm-nav').innerHTML=arrows; existing.querySelector('.zm-bar').innerHTML=`<span class="nm">${esc(it.zh||it.en)} ・ ${esc(it.color)}</span>${cap}${cnt}${tabs}`; fitPhoto(); return; }
+  $('#overlay').innerHTML=`<div class="zm-scrim" data-close><div class="zm ${isP?'photo':'doll'}" role="dialog" aria-label="商品圖片"${style}><button class="zm-x" data-close aria-label="關閉">×</button><div class="zm-img">${img}${zmTools()}</div><div class="zm-nav">${arrows}</div>${(it.rpBorrow&&LB.kind==='photo')?`<div class="zm-note">${esc(it.rpBorrow)}</div>`:''}<div class="zm-bar"><span class="nm">${esc(it.zh||it.en)} ・ ${esc(it.color)}</span>${cap}${cnt}${tabs}</div></div></div>`;
   fitPhoto();
   if(anim&&LB.ox!=null){ const z=$('#overlay .zm'); const r=z.getBoundingClientRect(); z.style.transformOrigin=`${LB.ox-r.left}px ${LB.oy-r.top}px`; }
 }
@@ -851,7 +919,17 @@ function matrixHTML(it,sh){
   const colT=fullSizes(it).map(z=>{ let t=0; S.br.forEach(b=>{ t+=(((S.bq[b.id]||{})[it.id]||{})[z])||0; }); return `<td data-ct="${esc(z)}">${t||''}</td>`; }).join('');
   return `<div class="mx-wrap"><table class="mx"><thead><tr><th class="bn">分店</th>${head}<th>合計</th></tr></thead><tbody>${rows}</tbody><tfoot><tr><th class="bn">合計</th>${colT}<td data-ctt>${itemQty(it.id)||''}</td></tr></tfoot></table></div>`;
 }
-function subHTML(it){ const tq=itemQty(it.id); if(!tq) return '&nbsp;'; let s=`${S.chain?'全部分店 ':'小計 '}<b>${tq}</b> 件`; return s; }
+function ntd(n){ return 'NT$ '+Number(n).toLocaleString('en-US'); }
+const UK=x=>x.grp||x.style;
+function priceHTML(it){ return it.price?`<small>建議售價</small><b class="pbig">${ntd(it.price)}</b>`:'<small>定價待定</small>'; }
+function grpTotHTML(it0){ const k=UK(it0); let q=0,a=0; ITEMS.forEach(x=>{ if(UK(x)!==k) return; const n=itemQty(x.id); q+=n; a+=n*(x.price||0); }); return q?`本款合計 <b>${q}</b> 件${a?`<b class="mono">${ntd(a)}</b>`:''}`:''; }
+function grpPriceBlk(its){ const all=ITEMS.filter(x=>UK(x)===UK(its[0])); const p=[...new Set(all.map(x=>x.price||0))], v=p.filter(Boolean); let big,small;
+  if(!v.length){ big='定價待定'; small='台灣定價待公告'; }
+  else if(p.length===1){ big=ntd(v[0]); small=all.length>1?`${all.length} 色同價`:''; }
+  else { big=ntd(Math.min(...v))+(v.length>1?'～'+Math.max(...v).toLocaleString('en-US'):''); small=p.includes(0)?'部分顏色定價待定':'各色價格不同，見顏色列'; }
+  return `<div class="pblk${v.length?'':' tbd'}"><small>台灣建議售價</small><b>${big}</b>${small?`<small>${small}</small>`:''}</div>`; }
+function rowPrice(it){ return ITEMS.some(x=>UK(x)===UK(it)&&(x.price||0)!==(it.price||0))?`<div class="price">${priceHTML(it)}</div>`:''; }
+function subHTML(it){ const tq=itemQty(it.id); if(!tq) return '&nbsp;'; let s=`${S.chain?'全部分店 ':'小計 '}<b>${tq}</b> 件`; if(it.price) s+=`<span class="subamt">${ntd(tq*it.price)}</span>`; return s; }
 function itemHTML(it){
   const q=curQ()[it.id]||{}; const tq=itemQty(it.id);
   const open=S.open.has(it.id);
@@ -871,7 +949,7 @@ function itemHTML(it){
     </div>
     ${refHTML(it)}
     <div class="order">
-      <div class="ordtop"><div class="price"><small>建議售價</small>NT$${fmt(it.price)}</div><div class="sub" data-sub>${subHTML(it)}</div></div>
+      <div class="ordtop"><div class="price">${priceHTML(it)}</div><div class="sub" data-sub>${subHTML(it)}</div></div>
       
       ${sizesBlock}
       
@@ -891,7 +969,7 @@ function rowHTML(it){
       ${webNote(it)?`<div class="note">${esc(webNote(it))}</div>`:''}
     </div>
     <div class="order">
-      <div class="ordtop"><div class="price"><small>建議售價</small>NT$${fmt(it.price)}</div><div class="sub" data-sub>${subHTML(it)}</div></div>
+      <div class="ordtop">${rowPrice(it)}<div class="sub" data-sub>${subHTML(it)}</div></div>
       ${sizesBlock}
     </div>
   </article>`;
@@ -901,6 +979,7 @@ function groupHTML(its){
   const cnt=its.length<total?`同款 ${total} 色・顯示 ${its.length} 色`:`同款 ${total} 色`;
   return `<div class="sgrp" data-unit="${esc(it.style)}">
     <div class="sg-h" data-id="${esc(it.id)}">
+      ${grpPriceBlk(its)}
       <div class="t1">${fitOf(it)?`<span class="fitB">${esc(fitOf(it))}</span>`:''}${it.theme&&it.theme!=='CORE'?`<span class="thmB">${esc(it.theme)}</span>`:''}<h3>${ttl(it)}</h3><span class="en">${sub2(it)}</span></div>
       <div class="meta"><span class="tag sgn">${cnt}</span>${it.cat?`<span class="tag">${esc(it.cat)}</span>`:''}${it.gen?`<span class="tag">${esc(it.gen)}</span>`:''}</div>
       <div class="code">${esc(it.style||'')}・${esc(it.sheet)}・${esc(it.act||'')}${whenOf(it)&&new Set(its.map(whenOf)).size===1?'・'+esc(whenOf(it)):''}</div>
@@ -910,6 +989,7 @@ function groupHTML(its){
       ${refHTML(it)}
     </div>
     ${its.map(rowHTML).join('')}
+    <div class="sg-tot" data-gtot>${grpTotHTML(it)}</div>
   </div>`;
 }
 function unitHTML(its){ return its.length>1?groupHTML(its):itemHTML(its[0]); }
@@ -1038,6 +1118,7 @@ $('#list').addEventListener('input',e=>{
   const tq=itemQty(id), it=BY[id];
   card.classList.toggle('has',!!tq);
   card.querySelector('[data-sub]').innerHTML = subHTML(it);
+  { const g=card.closest('.sgrp'); const gt=g&&g.querySelector('[data-gtot]'); if(gt) gt.innerHTML=grpTotHTML(it); }
   if(inp.dataset.brq){ const b=inp.dataset.brq; const m=(S.bq[b]||{})[id]||{}; let t=0; for(const z in m) t+=m[z]; const bt=card.querySelector(`[data-bt="${b}"]`); if(bt) bt.textContent=t||''; let ct=0; S.br.forEach(x=>{ ct+=(((S.bq[x.id]||{})[id]||{})[sz])||0; }); const c=card.querySelector(`[data-ct="${CSS.escape(sz)}"]`); if(c) c.textContent=ct||''; const ctt=card.querySelector('[data-ctt]'); if(ctt) ctt.textContent=tq||''; }
   saveDraft(); renderTally(); renderTabsDots(); renderBranchBar();
 });
@@ -1054,6 +1135,8 @@ $('#list').addEventListener('click',e=>{
   const zm=e.target.closest('[data-zoom]'); if(zm){ openLB(id,zm.dataset.zoom||(BY[id].doll?'doll':'photo'),e); }
 });
 $('#overlay').addEventListener('click',e=>{
+  const zb=e.target.closest('[data-zm]');
+  if(LB && zb){ const v=zb.dataset.zm; if(v==='in') zmSet(ZM.s*1.5); else if(v==='out') zmSet(ZM.s/1.5); else if(v==='reset') zmReset(); else if(v==='dl') zmDownload(); return; }
   const a=e.target.closest('[data-lb]');
   const k=e.target.closest('[data-lbk]');
   if(LB && k){ LB.kind=k.dataset.lbk; LB.i=0; renderLB(false); return; }
@@ -1285,6 +1368,31 @@ async function adminSubmit(){
 const VIEWS=['order','mine','admin'];
 function setView(v){ VIEWS.forEach(x=>{ $('#view-'+x).hidden=x!==v; $('#v-'+x).setAttribute('aria-pressed',x===v); }); $('#tally').hidden=v!=='order'; document.body.style.paddingBottom=v==='order'?'':'24px'; if(v==='mine') startMine(); if(v==='admin') startAdmin(); window.scrollTo({top:0}); }
 VIEWS.forEach(v=>$('#v-'+v).addEventListener('click',()=>setView(v)));
+// 季節商品資訊圖文：卡片 sx＝系列圖路徑，pick＝[{sheet,theme,cat,gen,grp…,q:'關鍵字|關鍵字',n}] 依條件自動抓有圖的商品（同款只取一張）
+function sgMatch(it,f){ for(const k in f){ if(k==='n'||k==='cap') continue; const v=f[k]; if(k==='q'){ const s=[it.style,it.zh,it.en].join(' ').toLowerCase(); if(!String(v).toLowerCase().split('|').some(w=>s.includes(w))) return false; } else if(String(it[k]??'')!==String(v)) return false; } return true; }
+function sgH(it){ const pr=it.prods||[], ph=it.photos||[], kp=it.krp?(it.krp.p||[]):[]; return pr[0]||it.doll||ph[0]||kp[0]||''; }
+function sgThumb(h){ return typeof thumbSrc==='function'?thumbSrc(h):(IMG[h]||''); }
+function sgBig(h){ return typeof bigSrc==='function'?bigSrc(h):`big/${h}.jpg`; }
+function sgPicks(f){ const n=f.n||2, seen=new Set(), out=[]; for(const it of ITEMS){ if(seen.has(it.style)||!sgMatch(it,f)) continue; const h=sgH(it); if(!h||!sgThumb(h)) continue; seen.add(it.style); out.push({h,nm:f.cap||it.zh||it.en}); if(out.length>=n) break; } return out; }
+function sgPages(c){ if(typeof RPI==='undefined'||!c.pick) return []; const out=[], seen=new Set(); for(const f of c.pick){ for(const it of ITEMS){ if(!sgMatch(it,f)) continue; for(const [k,cap] of (RPI[it.id]||[])){ if(seen.has(k)||!/型錄/.test(cap||'')) continue; seen.add(k); out.push({k,cap}); } } } return out.slice(0,c.pages||2); }
+function storyGal(c){
+  const sx=sgPages(c).map(o=>sgBig(o.k)).concat(c.sx||[]).map(u=>`<button class="sgi" data-szx="${esc(u)}" data-cap="${esc(c.t)}"><img src="${esc(u)}" alt="${esc(c.t)}" loading="lazy" decoding="async"></button>`);
+  const pk=(c.pick||[]).flatMap(sgPicks).map(p=>{ const t=sgThumb(p.h), b=sgBig(p.h); return `<button class="sgp" data-szx="${esc(b)}" data-szf="${esc(t)}" data-cap="${esc(p.nm)}"><img src="${esc(b)}" alt="${esc(p.nm)}" loading="lazy" decoding="async"${t&&t!==b?` onerror="this.onerror=null;this.src=this.parentNode.dataset.szf"`:''}><span>${esc(p.nm)}</span></button>`; });
+  return (sx.length||pk.length)?`<div class="sgal">${sx.concat(pk).join('')}</div>`:'';
+}
+$('#overlay').addEventListener('click',e=>{
+  const z=e.target.closest('.szm'); if(z){ if(e.target.closest('.szx')||e.target===z) z.remove(); return; }
+  const b=e.target.closest('[data-szx]'); if(!b) return;
+  const d=document.createElement('div'); d.className='szm'; d.innerHTML=`<div class="szb" role="dialog" aria-label="放大圖片"><button class="szx" aria-label="關閉">×</button><img src="${esc(b.dataset.szx)}" alt=""${b.dataset.szf?` onerror="this.onerror=null;this.src='${esc(b.dataset.szf)}'"`:''}><div class="szc">${esc(b.dataset.cap||'')}</div></div>`;
+  $('#overlay').appendChild(d);
+});
+function storyHTML(){
+  const D=(window.SEASON_STORY&&window.SEASON_STORY.season)||null; if(!D) return '<p>季節商品資訊整理中。</p>';
+  const tbl=t=>`<div class="tbl"><table><thead><tr>${t.head.map(x=>`<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${t.rows.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  return `<div class="story"><p class="lead">${esc(D.lead)}</p>${D.sections.map(sec=>`<h3>${esc(sec.h)}</h3>${sec.note?`<p class="snote">${esc(sec.note)}</p>`:''}${sec.table?tbl(sec.table):''}${sec.cards?`<div class="scards">${sec.cards.map(c=>`<div class="scard"><h4>${esc(c.t)}</h4>${storyGal(c)}<ul>${c.b.map(l=>`<li>${esc(l)}</li>`).join('')}</ul></div>`).join('')}</div>`:''}`).join('')}<p class="sfoot">${esc(D.foot||'')}</p></div>`;
+}
+function openStory(){ $('#overlay').innerHTML=`<div class="scrim"><div class="panel" role="dialog" aria-label="季節商品資訊"><div class="phead"><h2>${esc((window.SEASON_STORY&&window.SEASON_STORY.season.title)||'季節商品資訊')}</h2><button class="btn sm x" data-close>關閉</button></div>${storyHTML()}</div></div>`; }
+$('#v-story').addEventListener('click',openStory);
 
 // my orders
 let mineUnsub=null, mineDocs=[];
