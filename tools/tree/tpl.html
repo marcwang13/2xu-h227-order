@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>__TITLE__</title>
+<style>
+:root{--ink:#1d1d1b;--ink2:#55534e;--ink3:#8a877f;--bg:#f4f2ee;--line:#d9d5cc}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 "Noto Sans CJK TC","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.wrap{width:1840px;margin:0 auto;padding:30px 30px 50px}
+header{display:flex;align-items:flex-end;gap:30px;border-bottom:2px solid var(--ink);padding-bottom:14px}
+.wm{font:800 38px/1 "Arial Black",Arial,sans-serif;letter-spacing:.06em}
+h1{margin:8px 0 0;font-size:22px}
+.go{margin-left:auto;font-size:15px;font-weight:700}
+.go a{color:var(--ink);border-bottom:2px solid #a63a17;text-decoration:none}
+.bar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:16px 0 18px}
+.seg{display:inline-flex;border:1.5px solid var(--ink);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:#fff;padding:7px 14px;font:inherit;font-weight:600;cursor:pointer}
+.seg button.on{background:var(--ink);color:#fff}
+.legend{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:3px 10px;font-size:12px;cursor:pointer}
+.chip i{width:9px;height:9px;border-radius:50%}
+.chip.off{opacity:.35}
+.flt{display:flex;flex-direction:column;gap:8px;width:100%}
+.fr{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.fr .lab{font-size:12px;color:var(--ink3);width:40px}
+.fb{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:5px 14px;font:inherit;font-weight:600;cursor:pointer;color:var(--ink)}
+.fb.on{color:#fff;border-color:transparent}
+[hidden]{display:none!important}
+.sales{background:#fff;border:1px solid var(--line);border-top:0;border-radius:0 0 10px 10px;padding:10px 14px 12px;margin-top:-6px}
+.sales h4{margin:0 0 6px;font-size:12px;color:var(--ink3);font-weight:600}
+.kp{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:8px}
+.kp div b{display:block;font:700 19px Arial,sans-serif}
+.kp div span{font-size:11.5px;color:var(--ink2)}
+.bars{display:grid;gap:4px}
+.books.one .lines{grid-template-columns:repeat(auto-fit,minmax(520px,1fr));align-items:start}
+.books.one .bars{max-width:900px}
+.books.one .hbar,.books.one .book:before{display:none}
+.tops{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:16px;margin:0 0 6px}
+.tops .sales{border-top:1px solid var(--line);border-radius:10px;margin:0}
+.tops .sales h4 b{color:var(--ink);font-size:13px;margin-right:6px}
+.sgrid.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px 24px}
+.sub{font-size:11.5px;color:var(--ink3);margin-bottom:4px}
+.lsales{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:7px 12px 0;font-size:12.5px}
+.lsales b{font-size:13px}
+.lsales small{color:var(--ink3);font-size:11.5px}
+.mix{display:flex;flex-wrap:wrap;gap:4px 12px;color:var(--ink2);font-size:12px}
+.mix span{display:inline-flex;align-items:center;gap:5px}
+.mix i{display:inline-block;height:8px;border-radius:2px;min-width:3px}
+.br{display:grid;grid-template-columns:120px 1fr 40px;gap:8px;align-items:center;font-size:12px}
+.br i{display:block;height:10px;border-radius:3px}
+.br em{font-style:normal;color:var(--ink2);text-align:right;font-variant-numeric:tabular-nums}
+.sty{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:6px;margin-top:8px}
+.st{background:#fff;border:1px solid #ece8df;border-radius:6px;padding:5px 6px;font-size:11.5px;line-height:1.35}
+.st img{width:100%;height:80px;object-fit:contain;display:block;margin-bottom:3px}
+.st b{display:block;font-weight:600;height:2.7em;overflow:hidden}
+.st span{color:#55534e;display:block}
+.books.solo{grid-template-columns:1fr!important}
+.books.solo .hbar,.books.solo .book:before{display:none}
+.books.solo .lines{grid-template-columns:repeat(auto-fit,minmax(560px,1fr))!important;align-items:start}
+.books.solo .bars{max-width:900px}
+.books.solo .sty{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
+.leaf.shut .more,.leaf.shut .sty{display:none}
+.tog{font-size:11.5px;color:var(--ink3);margin-left:6px}
+.pdf{margin-left:auto;border:1.5px solid var(--ink);border-radius:8px;padding:6px 14px;font-weight:600;color:var(--ink);text-decoration:none;background:#fff}
+.root{display:flex;justify-content:center}
+.rnode{background:var(--ink);color:#fff;border-radius:10px;padding:10px 26px;text-align:center}
+.rnode b{font:800 20px Arial,sans-serif;letter-spacing:.08em}
+.rnode div{font-size:12.5px;opacity:.8}
+.trunk{width:2px;height:22px;background:var(--ink);margin:0 auto}
+.books{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;position:relative;padding-top:22px;align-items:start}
+.hbar{position:absolute;top:0;height:2px;background:var(--ink)}
+.book.span2{grid-column:span 2}
+.book.span2 .lines{grid-template-columns:1fr 1fr;align-items:start}
+.book{position:relative}
+.book:before{content:"";position:absolute;top:-22px;left:50%;width:2px;height:22px;background:var(--ink)}
+.bnode{color:#fff;border-radius:10px;padding:11px 14px;text-align:center}
+.bnode b{display:block;font:800 18px Arial,sans-serif;letter-spacing:.04em}
+.bnode span{font-size:12.5px;opacity:.92}
+.lines{margin-top:14px;display:grid;gap:16px}
+.line{background:#fff;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+.lh{color:#fff;padding:7px 12px;display:flex;align-items:baseline;gap:10px}
+.lh b{font-size:19px}
+.lh .n{font-size:12px;opacity:.9}
+.lt{font-size:12.5px;color:var(--ink2);padding:8px 12px 2px}
+.lk{font-size:12px;color:var(--ink3);padding:0 12px 8px}
+.leaves{padding:4px 10px 4px}
+.leaf{display:flex;gap:10px;background:#fbfaf7;border:1px solid var(--line);border-left:5px solid;border-radius:8px;padding:9px 10px;margin-bottom:9px;cursor:pointer;break-inside:avoid}
+.leaf.dim{display:none}
+.mainimg{flex:0 0 78px;height:78px;background:#fff;border:1px solid #ece8df;border-radius:6px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.mainimg img{max-width:100%;max-height:100%}
+.lb{flex:1;min-width:0}
+.lf1{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.nm{font:700 15.5px Arial,"Noto Sans CJK TC",sans-serif;letter-spacing:.01em}
+.role{font-size:11px;font-weight:700;border-radius:4px;padding:1px 6px;color:#fff}
+.t2{font-size:11px;border:1px solid currentColor;border-radius:4px;padding:0 5px}
+.bagtag{font-size:11px;font-weight:700;background:#efe6dc;color:#7a4a2a;border-radius:4px;padding:1px 5px}
+.meta{margin-left:auto;font-size:12px;color:var(--ink2);white-space:nowrap}
+.pos{font-size:12.8px;margin-top:2px}
+.srp{font-size:12.5px;font-weight:400;margin-top:3px;color:#55534e}
+.thumbs{display:flex;gap:5px;margin-top:6px}
+.thumbs img{width:44px;height:44px;object-fit:contain;background:#fff;border:1px solid #ece8df;border-radius:5px}
+.more{display:block;font-size:12.3px;color:var(--ink2);margin-top:6px;border-top:1px dashed var(--line);padding-top:6px}
+.more b{color:var(--ink)}
+.leaf.open .more{display:block}
+section.map{margin-top:40px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px 22px}
+section.map h2{margin:0;font-size:18px}
+section.map p{margin:4px 0 10px;color:var(--ink2);font-size:13px}
+svg text{font-family:"Noto Sans CJK TC",Arial,sans-serif}
+footer{margin-top:22px;font-size:12px;color:var(--ink3)}
+@media print{.bar{display:none}.more{display:block!important}body{background:#fff}.leaf{cursor:default}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div><div class="wm">__WM__</div><h1>__H1__</h1></div>
+  <div class="go">詳細商品資訊請看<a href="__LINK__">訂單系統</a>＆訂單本</div>
+</header>
+<div class="bar">
+  <div class="flt" id="flt"></div>
+  <div class="seg" id="seg" __SEGHIDE__><button data-v="all" class="on">全部系列</button><button data-v="bag">只看__SCOPE__</button></div>
+  <div class="legend" id="legend"></div>
+  <a class="pdf" href="__PDF__" download>下載 PDF</a>
+</div>
+<div class="root"><div class="rnode"><b>__ROOT__</b><div>__ROOTSUB__</div></div></div>
+<div class="trunk"></div>
+<div class="tops" id="tops"></div>
+<div class="books" id="books"></div>
+<section class="map" __MAPHIDE__>
+  <h2>__MAPT__</h2>
+  <p>__MAPD__</p>
+  <div id="map"></div>
+</section>
+<footer>__FOOT__</footer>
+</div>
+<script>
+const B=/*DATA*/;
+const CFG=/*CFG*/;
+const ROLE_ALL={'主力':'#a63a17','長銷基本':'#1d1d1b','入門走量':'#6b7f5a','加購小物':'#c28a2c','補充款':'#8a877f','高單形象':'#3b5b7a','新品':'#d0602f','聯名':'#7a3b6a','限定款':'#7a3b6a','專業機能':'#4f6f72','生活帽款':'#9b8f7a','潮流話題':'#b0476b','試單觀察':'#a39e93'};
+const USED=new Set(B.flatMap(b=>b.lines.flatMap(l=>l.series.map(s=>s.role))));const ROLE_C=Object.fromEntries(Object.entries(ROLE_ALL).filter(([k])=>USED.has(k)));
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let mode='all';const off=new Set();
+document.getElementById('legend').innerHTML=Object.entries(ROLE_C).map(([r,c])=>`<span class="chip" data-r="${r}"><i style="background:${c}"></i>${r}</span>`).join('');
+const nt=n=>n.toLocaleString('en-US');const srp=s=>s.pmin==null?'待定':`NT$${nt(s.pmin)}${s.pmax!==s.pmin?'–'+nt(s.pmax):''}${s.pend?'（部分待定）':''}`;
+const sum=(a,f)=>a.reduce((x,y)=>x+f(y),0);
+const wan=n=>n>=1e8?(n/1e8).toFixed(2)+' 億':Math.round(n/1e4).toLocaleString('en-US')+' 萬';
+function salesHTML(b){const s=b.sales;if(!s||!s.amt)return b.sales?`<div class="sales"><h4>${s?s.period:''} 品類銷售佔比</h4><span style="font-size:12px;color:#8a877f">去年沒有這個大類的銷售資料</span></div>`:'';
+ return `<div class="sales"><h4>${s.period} 品類銷售佔比</h4><div class="sgrid${s.lines&&s.lines.length?' two':''}"><div><div class="sub">品類</div>${bars(s.top.map(x=>[x[0],x[2]]),b.col)}</div>${s.lines&&s.lines.length?`<div><div class="sub">產品線</div>${bars(s.lines,b.col)}</div>`:''}</div></div>`;}
+function bars(L,col){if(!L.length)return'';const mx=Math.max(...L.map(x=>x[1]));return `<div class="bars">${L.map(([k,p])=>`<div class="br"><span>${esc(k)}</span><i style="width:${Math.max(3,p/mx*100)}%;background:${col}"></i><em>${Math.round(p*100)}%</em></div>`).join('')}</div>`;}
+(function(){const el=document.getElementById('tops');if(!CFG.tops||!CFG.tops.length){el.remove();return;}el.innerHTML=CFG.tops.map(x=>`<div class="sales"><h4><b>${esc(x.name)}</b>${x.period} 品類銷售佔比</h4>${bars(x.top.map(z=>[z[0],z[2]]),x.col)}</div>`).join('');})();
+function lineSales(l,b){const s=l.sales;if(!s)return'';const mcn={APP:'服裝',ACC:'配件',FTW:'鞋款'}[s.mc]||'';
+ return `<div class="lsales"><b>${s.share<0.995?`佔${mcn} ${Math.round(s.share*100)}%`:'品類佔比'}</b>${l.snote?`<small>（${esc(l.snote)}）</small>`:''}<span class="mix">${s.top.map(([k,a,p])=>`<span><i style="width:${Math.round(p*60)}px;background:${b.col}"></i>${esc(k)} ${Math.round(p*100)}%</span>`).join('')}</span></div>`;}
+function leaf(s,col){
+  const [m,...t]=s.img;
+  return `<div class="leaf" style="border-left-color:${col}" data-bag="${s.bag}" data-role="${esc(s.role)}">
+   <div class="mainimg">${m?`<img src="${m}" loading="lazy">`:''}</div>
+   <div class="lb"><div class="lf1"><span class="nm" style="color:${col}">${esc(s.name)}</span><span class="role" style="background:${ROLE_C[s.role]}">${esc(s.role)}</span>${s.tag2?`<span class="t2" style="color:${col}">${esc(s.tag2)}</span>`:''}${s.bag&&CFG.scope?`<span class="bagtag">${CFG.scope}</span>`:''}<span class="meta">${s.styles} 款・${s.colors} 色</span></div>
+   <div class="srp">建議售價 ${srp(s)}</div><div class="pos">${esc(s.pos)}</div>
+   
+   <div class="sty">${(s.sty||[]).map(x=>`<div class="st">${x.img?`<img src="${x.img}" loading="lazy">`:''}<b>${esc(x.zh)}</b><span>${x.c} 色${x.p?`・NT$${nt(x.p[0])}${x.p[1]!==x.p[0]?'–'+nt(x.p[1]):''}`:''}</span></div>`).join('')}</div><div class="more">${esc(s.intro)}${s.key?`<br><b>主打：</b>${esc(s.key)}`:''}${s.fa?`<br>F28 秋冬色 ${s.fa} 款色`:''}</div></div></div>`;
+}
+document.getElementById('books').innerHTML=B.map(b=>{
+  const all=b.lines.flatMap(l=>l.series);
+  return `<div class="book${b.span?' span2':''}" data-b="${esc(b.k)}"><div class="bnode" style="background:${b.col}"><b>${b.t}</b><span>${b.sub}・${b.season}・${all.length} 系列・${sum(all,s=>s.colors)} 款色</span></div>
+  ${salesHTML(b)}<div class="lines">${b.lines.map(l=>`<div class="line" data-l="${esc(l.name)}"><div class="lh" style="background:${b.col}"><b>${esc(l.name)}</b><span class="n">${l.series.length} 系列・${sum(l.series,s=>s.styles)} 款・${sum(l.series,s=>s.colors)} 款色</span></div>
+  ${lineSales(l,b)}<div class="lt">${esc(l.t)}</div>${l.k?`<div class="lk">主打：${esc(l.k)}</div>`:''}<div class="leaves">${l.series.map(s=>leaf(s,b.col)).join('')}</div></div>`).join('')}</div></div>`;
+}).join('');
+(function(){const bk=document.getElementById('books');bk.style.gridTemplateColumns=`repeat(${CFG.cols},1fr)`;if(CFG.cols==1)bk.classList.add('one');const ns=[...bk.querySelectorAll('.bnode')];requestAnimationFrame(()=>{const r0=bk.getBoundingClientRect();const xs=ns.map(n=>{const r=n.getBoundingClientRect();return r.left+r.width/2-r0.left;});const h=document.createElement('div');h.className='hbar';h.style.left=Math.min(...xs)+'px';h.style.width=(Math.max(...xs)-Math.min(...xs))+'px';bk.appendChild(h);});})();
+function apply(){document.querySelectorAll('.leaf').forEach(e=>e.classList.toggle('dim',(mode==='bag'&&e.dataset.bag!=='1')||off.has(e.dataset.role)));
+ document.querySelectorAll('.line').forEach(l=>l.style.display=[...l.querySelectorAll('.leaf')].some(x=>!x.classList.contains('dim'))?'':'none');}
+document.getElementById('seg').onclick=e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.v;document.querySelectorAll('#seg button').forEach(x=>x.classList.toggle('on',x===b));apply();};
+document.getElementById('legend').onclick=e=>{const c=e.target.closest('.chip');if(!c)return;const r=c.dataset.r;off.has(r)?off.delete(r):off.add(r);c.classList.toggle('off');apply();};
+document.getElementById('books').onclick=e=>{const l=e.target.closest('.leaf');if(l&&!e.target.closest('.st'))l.classList.toggle('shut');};
+const F={b:null,l:null};
+function drawF(){const el=document.getElementById('flt');
+ let h=`<div class="fr"><span class="lab">大類</span><button class="fb${F.b?'':' on'}" style="${F.b?'':'background:#1d1d1b'}" data-fb="">全部</button>${B.map(b=>`<button class="fb${F.b===b.k?' on':''}" style="${F.b===b.k?'background:'+b.col:''}" data-fb="${esc(b.k)}">${esc(b.t)}</button>`).join('')}</div>`;
+ const bb=B.find(b=>b.k===F.b);
+ if(bb&&bb.lines.length>1) h+=`<div class="fr"><span class="lab">產品線</span><button class="fb${F.l?'':' on'}" style="${F.l?'':'background:'+bb.col}" data-fl="">全部</button>${bb.lines.map(l=>`<button class="fb${F.l===l.name?' on':''}" style="${F.l===l.name?'background:'+bb.col:''}" data-fl="${esc(l.name)}">${esc(l.name)}</button>`).join('')}</div>`;
+ el.innerHTML=h;
+ const bk=document.getElementById('books');bk.classList.toggle('solo',!!F.b);
+ bk.querySelectorAll('.book').forEach(x=>x.style.display=!F.b||x.dataset.b===F.b?'':'none');
+ bk.querySelectorAll('.line').forEach(x=>{if(F.l&&x.closest('.book').dataset.b===F.b)x.style.display=x.dataset.l===F.l?'':'none';else x.style.display='';});
+}
+document.getElementById('flt').onclick=e=>{const b=e.target.closest('[data-fb]'),l=e.target.closest('[data-fl]');if(b){F.b=b.dataset.fb||null;F.l=null;}else if(l){F.l=l.dataset.fl||null;}else return;drawF();};
+drawF();
+(function(){
+  const SHORT=Object.assign({'SURFBOARD BAGS - TRAVEL':'衝浪旅行板袋','SURFBOARD BAGS - DAY USE':'日常單板袋','SURFBOARD SOCKS':'板襪','BIKE BACKPACKS WOMENS & YOUTH':'女款／兒童單車背包','BIKE BACKPACKS':'單車水袋背包','BIKE HIP PACKS':'單車腰包','BIKE TRAVEL':'載車墊／托運袋','BUILDER PACKS & ACCESSORIES':'Builder 步道背包','SURF BAGS':'乾濕分離包','SMALL ACCESSORIES':'筆袋／便當袋','GROM | MISSION':'Grom／Mission','VALUE CHANNEL':'Value Channel','EQ DUFFLE':'EQ 旅行袋','NEO COATED TRAVEL':'Neo Coated 旅行','SPLIT FRANCHISE':'Split 旅行','365 TRAVEL':'365 旅行箱','TRAVEL KITS':'盥洗包','HIP PACKS':'腰包','TOTES':'托特包','STREET（96 HELI／MISSION）':'Street 街頭版','CAMPUS 週年／PREMIUM':'Campus 週年／Premium','MISSION（雪地背包）':'Mission 雪地背包','HELI DAYPACK LT':'Heli Daypack LT','J-CONNECTION 2.0':'J-Connection 2.0','RENOVATION 2.0':'Renovation 2.0','ATLAS 2.0':'Atlas 2.0','EDUCATED':'Educated','METHOD':'Method','VERGE':'Verge','HELI 2.0':'Heli 2.0 野雪','POACHER 2.0':'Poacher 2.0'},CFG.short||{});
+  const pts=B.flatMap(b=>b.lines.flatMap(l=>l.series.filter(s=>s.inmap).map(s=>({...s,col:b.col}))));
+  const W=1780,H=640,L=80,Rr=30,T=24,Bm=56;
+  const x=c=>L+(W-L-Rr)*(c+0.6)/11.2, y=t=>T+(H-T-Bm)*(1-(t+0.5)/5);
+  pts.sort((a,b)=>a.ctx-b.ctx||a.tier-b.tier);const used=[];
+  pts.forEach(p=>{p.cx=x(p.ctx);p.cy=y(p.tier);p.r=6+Math.sqrt(p.colors)*1.7;let k=0;
+    while(used.some(u=>Math.hypot(u.cx-p.cx,u.cy-p.cy)<u.r+p.r+3)&&k<14){p.cy+=(k%2?-1:1)*(10+5*k);k++;} used.push(p);});
+  const boxes=[];
+  pts.forEach(p=>{const t=SHORT[p.name]||p.name, w=[...t].reduce((a,c)=>a+(/[㐀-鿿（）／]/.test(c)?12.5:7),0);
+    const right=p.cx+p.r+5+w<W-Rr; let lx=right?p.cx+p.r+5:p.cx-p.r-5, ly=p.cy+4;
+    const bx=()=>right?[lx,lx+w]:[lx-w,lx]; let k=0;
+    while((boxes.some(b=>{const[a1,a2]=bx();return a1<b[1]+4&&a2>b[0]-4&&Math.abs(ly-b[2])<15;})||used.some(u=>u!==p&&(()=>{const[a1,a2]=bx();return u.cx+u.r>a1&&u.cx-u.r<a2&&Math.abs(u.cy-(ly-4))<u.r+5;})()))&&k<14){ly=p.cy+4+15*(k%2?-(k>>1)-1:(k>>1)+1);k++;}
+    const[a1,a2]=bx();boxes.push([a1,a2,ly]);Object.assign(p,{lx,ly,anchor:right?'start':'end',t});});
+  let g=`<svg viewBox="0 0 ${W} ${H}" width="100%">`;
+  CFG.yl.forEach((t,i)=>{g+=`<line x1="${L}" x2="${W-Rr}" y1="${y(i)}" y2="${y(i)}" stroke="#ece8df"/><text x="${L-10}" y="${y(i)+4}" font-size="12.5" fill="#55534e" text-anchor="end">${t}</text>`;});
+  CFG.xl.forEach(([t,c])=>{g+=`<text x="${x(c)}" y="${H-20}" font-size="13" fill="#55534e" text-anchor="middle">${t}</text>`;});
+  g+=`<line x1="${L}" x2="${W-Rr}" y1="${H-Bm}" y2="${H-Bm}" stroke="#1d1d1b"/>`;
+  pts.forEach(p=>{g+=`<circle cx="${p.cx}" cy="${p.cy}" r="${p.r}" fill="${ROLE_C[p.role]}" fill-opacity=".85" stroke="#fff" stroke-width="1.5"><title>${esc(p.name)}｜${srp(p)}｜${p.colors} 款色</title></circle><text x="${p.lx}" y="${p.ly}" font-size="12" fill="#1d1d1b" text-anchor="${p.anchor}" paint-order="stroke" stroke="#fff" stroke-width="3">${esc(p.t)}</text>`;});
+  document.getElementById('map').innerHTML=g+'</svg>';
+})();
+</script>
+</body>
+</html>

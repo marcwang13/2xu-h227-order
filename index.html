@@ -656,6 +656,7 @@ tfoot td{font-weight:700;background:var(--sunk)}
       <button id="v-mine" aria-pressed="false">我的訂單</button>
       <button id="v-admin" aria-pressed="false" hidden>訂單彙整</button>
       <button id="v-story" type="button">季節商品資訊</button>
+      <button id="v-tree" type="button">系列樹狀圖</button>
     </nav>
   </div>
 </header>
@@ -1483,6 +1484,7 @@ function storyHTML(){
 }
 function openStory(){ $('#overlay').innerHTML=`<div class="scrim"><div class="panel" role="dialog" aria-label="季節商品資訊"><div class="phead"><h2>${esc((window.SEASON_STORY&&window.SEASON_STORY.season.title)||'季節商品資訊')}</h2><button class="btn sm x" data-close>關閉</button></div>${storyHTML()}</div></div>`; }
 $('#v-story').addEventListener('click',openStory);
+$('#v-tree').addEventListener('click',()=>window.open('tree/?v=20261209b','_blank'));
 
 // my orders
 let mineUnsub=null, mineDocs=[];
