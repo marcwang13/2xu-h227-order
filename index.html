@@ -643,7 +643,17 @@ tfoot td{font-weight:700;background:var(--sunk)}
   if(sv===null&&!r.classList.contains('folded'))tg.click();}
  if(document.readyState==='complete')setTimeout(init,0);else window.addEventListener('load',function(){setTimeout(init,0)});})();
 
-</script><!--WHL-MOBILE-END-->
+</script><style id="whl-mobile-oc">
+/* EMERS WHL 手機版：訂單卡（我的訂單／訂單彙整）2026-12-19 — ≤760px 資訊在上、按鈕在下兩欄，避免文字被擠成一字一行 */
+@media (max-width:760px){
+  .oc{grid-template-columns:minmax(0,1fr);gap:8px}
+  .oc>h3,.oc>.sub,.oc>.acts,.oc>.det{grid-column:1;grid-row:auto}
+  .oc h3{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;line-height:1.35}
+  .oc .sub{font-size:13px;line-height:1.6;overflow-wrap:anywhere}
+  .oc .acts{display:grid;grid-template-columns:1fr 1fr;gap:6px;justify-content:stretch}
+  .oc .acts .btn{width:100%;margin:0;justify-content:center;text-align:center}
+}
+</style><!--WHL-MOBILE-END-->
 </head>
 <body>
 
