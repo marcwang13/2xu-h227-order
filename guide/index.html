@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>2XU H2-27 下單指南</title>
+<style>
+:root{--ink:#1d1d1b;--ink2:#55534e;--ink3:#8a877f;--bg:#f4f2ee;--card:#fff;--line:#ddd8ce;--brown:#1d1d1b;--acc:#1d1d1b;--red:#b3261e;--blue:#1652c4}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+a{color:inherit}
+.wrap{max-width:1360px;margin:0 auto;padding:0 28px}
+header.top{border-bottom:2px solid var(--ink);padding:26px 0 20px}
+.hd{display:grid;grid-template-columns:minmax(300px,1fr) 1.4fr;gap:28px;align-items:center}
+.wm{font:800 28px/1 "Arial Black",Arial,sans-serif;letter-spacing:.06em}
+h1{margin:10px 0 4px;font-size:32px;line-height:1.2}
+.sub{color:var(--ink2);font-size:14px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn{display:inline-flex;align-items:center;border-radius:999px;padding:9px 18px;font-weight:700;font-size:14px;text-decoration:none;border:1.5px solid var(--ink)}
+.btn.pri{background:var(--ink);color:#fff}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;counter-reset:s}
+.steps a{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;text-decoration:none;font-size:13px;color:var(--ink2);line-height:1.45}
+.steps a b{display:block;color:var(--ink);font-size:14.5px;margin-bottom:2px}
+.steps a i{font:700 11px Arial,sans-serif;font-style:normal;color:var(--acc);letter-spacing:.1em}
+.steps a:hover{border-color:var(--acc)}
+nav.toc{position:sticky;top:0;z-index:5;background:rgba(244,242,238,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav.toc .wrap{display:flex;gap:4px;overflow-x:auto;padding-top:8px;padding-bottom:8px;scrollbar-width:none}
+nav.toc a{white-space:nowrap;text-decoration:none;font-size:13.5px;font-weight:600;padding:5px 12px;border-radius:999px;color:var(--ink2)}
+nav.toc a:hover{background:#e8e4dc;color:var(--ink)}
+section{padding:40px 0 6px}
+.kicker{font:700 12px/1 Arial,sans-serif;letter-spacing:.14em;color:var(--acc)}
+h2{margin:8px 0 6px;font-size:24px;line-height:1.3}
+.lead{color:var(--ink2);margin:0 0 16px}
+.gb{display:inline-block;font-style:normal;font-size:11.5px;font-weight:700;border-radius:4px;padding:1px 7px;line-height:1.5;white-space:nowrap}
+.gb.g1{background:var(--red);color:#fff}.gb.g2{background:var(--blue);color:#fff}.gb.g3{background:#e6e1d7;color:var(--ink2)}
+.role{display:inline-block;font-size:11px;font-weight:700;color:#fff;background:var(--ink3);border-radius:4px;padding:0 6px}
+.row3{display:grid;grid-template-columns:repeat(3,1fr) 1.2fr;gap:14px;align-items:stretch}
+.mk{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;display:flex;flex-direction:column}
+.mk .n{font:800 32px/1.1 Arial,sans-serif}.mk .n small{font-size:15px;font-weight:700;margin-left:3px}
+.mk .l{font-weight:600;margin:6px 0 8px}
+.src{font-size:12px;color:var(--ink3);margin-top:auto}.src a{color:var(--ink3)}
+.concl{background:var(--ink);color:#f4f2ee;border-radius:12px;padding:16px 18px;font-weight:600;display:flex;align-items:center}
+.map{display:grid;grid-template-columns:1fr 1.4fr;gap:14px}
+.ml{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.mlh{background:var(--acc);color:#fff;padding:10px 16px}.mlh b{font-size:17px;margin-right:10px}.mlh span{font-size:13px;opacity:.9}
+.mss{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;padding:14px 16px}
+.ms{display:block;text-decoration:none;border:1px solid #ece8df;border-radius:10px;padding:10px 12px}.ms:hover{border-color:var(--acc)}
+.msn{font-weight:800;color:var(--acc);font-size:14px;line-height:1.3}.msm{font-size:12.5px;color:var(--ink2);margin:4px 0 6px}.msg{display:flex;gap:6px;flex-wrap:wrap}
+.pts{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.pt{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;display:flex;flex-direction:column}
+.pt .n{font:800 32px/1.1 Arial,sans-serif;color:var(--acc)}.pt .t{margin:6px 0 10px}.pt .go{margin-top:auto;background:#f1ece2;border-radius:8px;padding:8px 10px;font-size:14px;font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;color:var(--ink2);margin-bottom:14px}
+.lineh{background:var(--acc);color:#fff;border-radius:12px 12px 0 0;padding:11px 18px;margin-top:18px}.lineh b{font-size:17px;margin-right:10px}.lineh span{font-size:13px;opacity:.9}
+.gs{display:grid;grid-template-columns:230px 1fr;gap:16px;background:var(--card);border:1px solid var(--line);border-top:0;padding:16px 18px}
+.gs:last-child{border-radius:0 0 12px 12px}
+.gsi .sn{font-weight:800;color:var(--acc);font-size:16px;display:block;margin-bottom:4px}
+.gsi .cnt{font-size:12.5px;color:var(--ink3);margin:6px 0}
+.gsi .how{font-size:13.5px;color:var(--ink2)}
+.strip{display:flex;flex-wrap:wrap;gap:10px}
+.pc .gb{align-self:flex-start}
+.pc{flex:0 0 188px;scroll-snap-align:start;border:1px solid #ece8df;border-radius:10px;padding:8px 10px 10px;background:#fff;display:flex;flex-direction:column}
+.pc.g1{border:2px solid var(--red)}.pc.g2{border:2px solid var(--blue)}
+.pc.g0{flex-basis:146px;background:#faf8f4}
+.pc img{width:100%;height:96px;object-fit:contain;display:block;margin:2px 0 6px}
+.pc.g0 img{height:70px}
+.pc h4{margin:6px 0 2px;font-size:13.5px;line-height:1.35}
+.pc.g0 h4{font-size:12.5px;font-weight:600}
+.pc .c{font-size:11.5px;color:var(--ink3)}
+.pc .why{font-size:12.5px;color:var(--ink2);margin-top:6px;line-height:1.5}
+.h3{margin:26px 0 10px;font-size:18px}
+.stores{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.store{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.store h3{margin:0;font-size:17px}.store .who{font-size:13px;color:var(--ink3);margin-bottom:8px}
+.store ul{margin:0;padding-left:1.15em}.store li{margin:5px 0;font-size:14px}
+.check{background:var(--ink);color:#f4f2ee;border-radius:12px;padding:18px 22px;display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;margin-bottom:48px}
+.check h3{margin:0 0 8px}.check ul{margin:0;padding-left:1.2em;columns:2;column-gap:32px}.check li{margin:0 0 8px;break-inside:avoid}
+@media (max-width:1000px){
+ .hd{grid-template-columns:1fr}.steps{grid-template-columns:repeat(2,1fr)}
+ .row3,.map,.stores{grid-template-columns:1fr}.pts{grid-template-columns:repeat(2,1fr)}
+ .gs{grid-template-columns:1fr;gap:10px}.strip{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x proximity}.check{grid-template-columns:1fr}.check ul{columns:1}
+}
+@media (max-width:600px){.wrap{padding:0 16px}h1{font-size:25px}.pts{grid-template-columns:1fr}.pc{flex-basis:170px}.pc.g0{flex-basis:130px}}
+.bigcta{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px;max-width:660px}
+.bc{display:flex;align-items:center;gap:14px;border-radius:14px;padding:16px 18px;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.bc:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.14)}
+.bc .ic{flex:0 0 42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 20px/1 Arial,sans-serif}
+.bc b{display:block;font-size:18px;line-height:1.25}
+.bc small{display:block;font-size:12.5px;margin-top:3px;line-height:1.4}
+.bc.go{background:#1f4d3a;color:#fff;box-shadow:0 4px 14px rgba(31,77,58,.28)}.bc.go .ic{background:#fff;color:#1f4d3a}.bc.go small{color:#d6e6dc}
+.bc.tr{background:#fff;color:var(--ink);border:2px solid #1f4d3a}.bc.tr .ic{background:#e3eee7;color:#1f4d3a}.bc.tr small{color:var(--ink2)}
+.check .bc.go{background:#2e6b52}
+@media (max-width:600px){.bigcta{grid-template-columns:1fr}}
+
+.pc img[src=""]{display:none}
+@media (min-width:1001px){.steps.s4{grid-template-columns:repeat(4,1fr)}.steps.s3{grid-template-columns:repeat(3,1fr)}.row3.n2{grid-template-columns:repeat(2,1fr) 1.2fr}.row3.n1{grid-template-columns:1fr 1.2fr}.pts.c3{grid-template-columns:repeat(3,1fr)}.pts.c2{grid-template-columns:repeat(2,1fr)}}
+@media print{nav.toc{display:none}.bigcta,.check .bc{display:none}section{break-inside:avoid-page}body{background:#fff}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap hd">
+ <div>
+  <div class="wm">2XU</div>
+  <h1>H2-27 下單指南</h1>
+  <div class="sub">H2-27 經銷訂貨・照業務通知的時間交單・EMERS WHL 整理</div>
+  <div class="bigcta">
+  <a class="bc go" href="../"><span class="ic">→</span><span><b>開始下單</b><small>照業務通知的時間交單</small></span></a>
+  <a class="bc tr" href="../tree/"><span class="ic">≡</span><span><b>看完整系列樹狀圖</b><small>23 個系列、149 款一次看</small></span></a>
+ </div>
+ </div>
+ <div class="steps s5"><a href="#why"><i>01</i><b>為什麼值得下</b>跑步的人越來越多</a><a href="#map"><i>02</i><b>這季有什麼</b>5 條產品線、23 個系列</a><a href="#ours"><i>03</i><b>專賣店賣得好的</b>去年 4 個重點</a><a href="#pick"><i>04</i><b>怎麼下</b><i class="gb g1">★ 10 款</i> <i class="gb g2">☆ 9 款</i></a><a href="#check"><i>05</i><b>送單前檢查</b>交單前看一遍</a></div>
+</div></header>
+<nav class="toc"><div class="wrap"><a href="#why">01 為什麼值得下</a><a href="#map">02 這季有什麼</a><a href="#ours">03 專賣店賣得好的</a><a href="#pick">04 怎麼下</a><a href="#check">05 送單前檢查</a></div></nav>
+<main class="wrap">
+<section id="why">
+ <div class="kicker">01 WHY</div>
+ <h2>為什麼值得下：路跑、越野都在變熱</h2>
+ <div class="row3 n3"><div class="mk"><div class="n">7.9<small>萬人</small></div><div class="l">2026 臺北馬拉松報名人數創歷年新高，2.8 萬個名額、整體中籤率約 2 成 8</div><div class="src">來源：<a href="https://www.gov.taipei/News_Content.aspx?n=F0DDAF49B89E9413&amp;s=EC0F5BA4F0D0B74E" target="_blank" rel="noopener">臺北市政府體育局（2026/9/4）</a></div></div><div class="mk"><div class="n">2–2.5<small>萬人</small></div><div class="l">2025 年台灣越野跑參與人數，2021 年約 1 萬人，2026 年預估破 3 萬</div><div class="src">來源：<a href="https://www.don1don.com/archives/232101/" target="_blank" rel="noopener">Don1Don 動一動（2026/3/12）</a></div></div><div class="mk"><div class="n">35.6<small>%</small></div><div class="l">2025 年台灣規律運動人口比例，創十年新高</div><div class="src">來源：<a href="https://tw.news.yahoo.com/114%E5%B9%B4%E9%81%8B%E5%8B%95%E7%8F%BE%E6%B3%81%E8%AA%BF%E6%9F%A5%E5%85%AC%E5%B8%83-%E8%A6%8F%E5%BE%8B%E9%81%8B%E5%8B%95%E4%BA%BA%E5%8F%A3%E9%81%9435-6-081044600.html" target="_blank" rel="noopener">運動部〈114 年運動現況調查〉（Yahoo 新聞 2025/12/22）</a></div></div><div class="concl">馬拉松一位難求，越野跑人數幾年內翻倍。壓縮褲、跑步襪、小腿套是跑者每季都會補的東西，2XU 的延續款照樣有，補貨最順。</div></div>
+</section>
+<section id="map">
+ <div class="kicker">02 SERIES MAP</div>
+ <h2>這季有什麼：5 條產品線、23 個系列、149 款</h2>
+ <p class="lead">跟系列樹狀圖同一套分法。點系列可以直接跳到下面看款式。</p>
+ <div class="map" id="map2"></div>
+</section>
+<section id="ours">
+ <div class="kicker">03 BEST SELLERS</div>
+ <h2>專賣店賣得好的是什麼</h2>
+ <p class="lead">2XU 在專賣店的銷售，2025/12–2026/11。挑出會影響這次下單的 4 點。</p>
+ <div class="pts c4"><div class="pt"><div class="n">49%</div><div class="t">壓縮緊身褲、壓縮短褲合計約佔服裝一半，是 2XU 最大宗。</div><div class="go">→ Light Speed、X Core 壓縮褲基本色下足。</div></div><div class="pt"><div class="n">5 成</div><div class="t">襪子佔配件近一半，Vectr 中筒襪一款就領先。</div><div class="go">→ Vectr 襪子每個尺寸都要有，放結帳區。</div></div><div class="pt"><div class="n">18%</div><div class="t">小腿套佔配件約 18%，袖套也穩定。</div><div class="go">→ 小腿套跟壓縮褲一起推。</div></div><div class="pt"><div class="n">10 月</div><div class="t">10 月是全年銷售最好的月份，接著是 8、9 月。</div><div class="go">→ Drop 1 先下足，秋季賽季前到貨。</div></div></div>
+</section>
+<section id="pick">
+ <div class="kicker">04 WHAT TO ORDER</div>
+ <h2>怎麼下：先下熱賣延續款，再加銷售推薦，最後依店型挑可選</h2>
+ <div class="legend"><span><i class="gb g1">★ 熱賣延續款</i> 專賣店賣最好的延續款，這季照樣有</span><span><i class="gb g2">☆ 銷售推薦</i> 依專賣店過往銷售挑出的好賣款</span><span><i class="gb g3">可選</i> 依店型和客群挑</span></div>
+ <div id="grades"></div>
+ <h3 class="h3">依店型建議的組合</h3>
+ <div class="stores"><div class="store"><h3>品牌專賣店、跑步專門店</h3><div class="who">跑者與鐵人三項客群</div><ul><li>★ 熱賣延續款全下，基本色不斷貨。</li><li>☆ 銷售推薦全下。</li><li>Aero Trail 做越野話題。</li><li>Recovery 給賽後恢復需求。</li></ul></div><div class="store"><h3>運動多品牌店、百貨櫃</h3><div class="who">跟其他運動品牌放同一區</div><ul><li>壓縮緊身褲、壓縮短褲先下。</li><li>Vectr 襪子、小腿套放結帳區。</li><li>女款挑 Form、Aero 運動內衣。</li></ul></div><div class="store"><h3>健身房、球場店</h3><div class="who">款少、要好賣</div><ul><li>X Core、Force 壓縮衣褲為主。</li><li>臂套、襪子好加購。</li><li>尺寸下在主力碼。</li></ul></div></div>
+</section>
+<section id="check">
+ <div class="kicker">05 CHECKLIST</div>
+ <div class="check">
+  <div><h3>送單前檢查</h3><ul><li>★ 熱賣延續款有沒有排進去？</li><li>壓縮褲基本色有下足。</li><li>Vectr 襪子每個尺寸都有。</li><li>小腿套、臂套有排。</li><li>Drop 1 在秋季賽季前到貨。</li></ul></div>
+  <a class="bc go" href="../" style="min-width:260px"><span class="ic">→</span><span><b>開始下單</b><small>照業務通知的時間交單</small></span></a>
+ </div>
+</section>
+</main>
+<script>
+const L=[{"name": "跑步", "t": "Aero 輕量跑步、Light Speed 壓縮、Aero Trail 越野與 Ignition 保暖。", "cat": "服裝", "series": [{"name": "Aero", "role": "主力", "styles": 33, "colors": 133, "pmin": 1580, "pmax": 3980, "pos": "款數最多的跑步線，短褲、背心是專賣店短褲類（壓縮短褲加一般短褲，約佔服裝四分之一）的主力。", "sty": [{"no": "MR7920a", "zh": "男款外套", "c": 3, "img": "../tree/img/s_53c661141036.jpg"}, {"no": "MR7919a", "zh": "男款長袖上衣", "c": 2, "img": "../tree/img/s_6f6fb4ed84bd.jpg"}, {"no": "MR7968a", "zh": "男款長袖上衣", "c": 6, "img": "../tree/img/s_bd9d67585bc7.jpg"}, {"no": "MR7918a", "zh": "男款長袖上衣", "c": 3, "img": "../tree/img/s_1f40ca44bc10.jpg"}, {"no": "MR7970a", "zh": "男款短袖上衣", "c": 7, "img": "../tree/img/s_0e86ae765c71.jpg"}, {"no": "MR7921a", "zh": "男款短袖上衣", "c": 3, "img": "../tree/img/s_31960fc7586f.jpg"}, {"no": "MR7973a", "zh": "男款無袖上衣", "c": 7, "img": "../tree/img/s_7e4e100ced82.jpg"}, {"no": "MR7922a", "zh": "男款無袖上衣", "c": 3, "img": "../tree/img/s_5c6fbad9294d.jpg"}, {"no": "MR6903b", "zh": "男款短褲", "c": 7, "img": "../tree/img/s_eb04fd3fad1b.jpg"}, {"no": "MR7703b", "zh": "男款短褲", "c": 3, "img": "../tree/img/s_f617a6ae5690.jpg"}, {"no": "MR6904b", "zh": "男款短褲", "c": 7, "img": "../tree/img/s_3144a5e6b32a.jpg"}, {"no": "MR7704b", "zh": "男款短褲", "c": 3, "img": "../tree/img/s_7c2c663c6933.jpg"}, {"no": "MR7429b", "zh": "男款短褲", "c": 2, "img": "../tree/img/s_d9873f40331c.jpg"}, {"no": "MR7351b", "zh": "男款短褲", "c": 5, "img": "../tree/img/s_bf3f27f27540.jpg"}, {"no": "MR7923b", "zh": "男款運動長褲", "c": 4, "img": "../tree/img/s_7121fe551a0e.jpg"}, {"no": "WR8052a", "zh": "女款運動內衣", "c": 3, "img": "../tree/img/s_07b6d21f4745.jpg"}, {"no": "WR7348a", "zh": "女款運動內衣", "c": 5, "img": "../tree/img/s_54b2c5ed524b.jpg"}, {"no": "WR8002a", "zh": "女款外套", "c": 3, "img": "../tree/img/s_3ecd4afd76e7.jpg"}, {"no": "WR7982a", "zh": "女款長袖上衣", "c": 6, "img": "../tree/img/s_5ef2e9d45740.jpg"}, {"no": "WR8015a", "zh": "女款長袖上衣", "c": 2, "img": "../tree/img/s_5ec773243122.jpg"}, {"no": "WR7984a", "zh": "女款短袖上衣", "c": 7, "img": "../tree/img/s_8303758eb8c5.jpg"}, {"no": "WR8016a", "zh": "女款短袖上衣", "c": 3, "img": "../tree/img/s_c801e3c248d5.jpg"}, {"no": "WR7988a", "zh": "女款無袖上衣", "c": 7, "img": "../tree/img/s_765bfb2007ad.jpg"}, {"no": "WR8017a", "zh": "女款無袖上衣", "c": 2, "img": "../tree/img/s_e4a31bca238e.jpg"}, {"no": "WR7987a", "zh": "女款無袖上衣", "c": 7, "img": "../tree/img/s_a55b5068dead.jpg"}, {"no": "WR8018a", "zh": "女款無袖上衣", "c": 3, "img": "../tree/img/s_28c716fbebe7.jpg"}, {"no": "WR7352b", "zh": "女款短褲", "c": 5, "img": "../tree/img/s_e7d2229e81fd.jpg"}, {"no": "WR7458b", "zh": "女款短褲", "c": 5, "img": "../tree/img/s_da5f9ca3c574.jpg"}, {"no": "WR8012b", "zh": "女款運動長褲", "c": 3, "img": "../tree/img/s_f155cfb21151.jpg"}, {"no": "MA7374b", "zh": "男款壓縮短褲", "c": 2, "img": "../tree/img/s_3a2c518e3853.jpg"}, {"no": "MA7377b", "zh": "男款壓縮緊身褲", "c": 1, "img": "../tree/img/s_933912752dbe.jpg"}, {"no": "WA7992b", "zh": "女款壓縮短褲", "c": 2, "img": "../tree/img/s_9937a1c9100a.jpg"}, {"no": "WA7991b", "zh": "女款壓縮緊身褲", "c": 2, "img": "../tree/img/s_176df6786de5.jpg"}]}, {"name": "Light Speed", "role": "主力", "styles": 22, "colors": 61, "pmin": 2080, "pmax": 5680, "pos": "壓縮長褲、短褲是 2XU 專賣店最大宗（合計約佔服裝一半），Light Speed 是跑步壓縮主力。", "sty": [{"no": "MR7782a", "zh": "男款短袖上衣", "c": 3, "img": "../tree/img/s_e894cfec2baf.jpg"}, {"no": "MR7971a", "zh": "男款無袖上衣", "c": 5, "img": "../tree/img/s_21f7e2bb18e0.jpg"}, {"no": "MR7783a", "zh": "男款無袖上衣", "c": 3, "img": "../tree/img/s_3011b6dcba94.jpg"}, {"no": "MR7929b", "zh": "男款短褲", "c": 2, "img": "../tree/img/s_5e61ed2547b1.jpg"}, {"no": "WR7623a", "zh": "女款運動內衣", "c": 3, "img": "../tree/img/s_c5488bbf057b.jpg"}, {"no": "WR7948a", "zh": "女款運動內衣", "c": 3, "img": "../tree/img/s_6d4529205415.jpg"}, {"no": "WR7773a", "zh": "女款短袖上衣", "c": 3, "img": "../tree/img/s_722fa90c317d.jpg"}, {"no": "WR7985a", "zh": "女款無袖上衣", "c": 3, "img": "../tree/img/s_b80010f12c28.jpg"}, {"no": "WR7774a", "zh": "女款無袖上衣", "c": 3, "img": "../tree/img/s_382189ff5884.jpg"}, {"no": "WR8011b", "zh": "女款短褲", "c": 3, "img": "../tree/img/s_475ee6f6d073.jpg"}, {"no": "MA5331b", "zh": "男款壓縮短褲", "c": 4, "img": "../tree/img/s_49304d7f51db.jpg"}, {"no": "MA7955b", "zh": "男款壓縮短褲", "c": 2, "img": "../tree/img/s_e0f836c9ee76.jpg"}, {"no": "MA7532b", "zh": "男款壓縮短褲", "c": 2, "img": "../tree/img/s_15bc0e17c5df.jpg"}, {"no": "MA5305b", "zh": "男款壓縮緊身褲", "c": 3, "img": "../tree/img/s_47d00722de16.jpg"}, {"no": "MA7626b", "zh": "男款壓縮緊身褲", "c": 2, "img": "../tree/img/s_24d8b4b96523.jpg"}, {"no": "MA7531b", "zh": "男款壓縮緊身褲", "c": 2, "img": "../tree/img/s_3665e5798c41.jpg"}, {"no": "WA7862b", "zh": "女款壓縮短褲", "c": 3, "img": "../tree/img/s_96d6b973c4e7.jpg"}, {"no": "WA7954b", "zh": "女款壓縮短褲", "c": 2, "img": "../tree/img/s_ffd335a00794.jpg"}, {"no": "WA7548b", "zh": "女款壓縮短褲", "c": 2, "img": "../tree/img/s_f307f66dd1ab.jpg"}, {"no": "WA7861b", "zh": "女款壓縮緊身褲", "c": 3, "img": "../tree/img/s_fe588ef48689.jpg"}, {"no": "WA7627b", "zh": "女款壓縮緊身褲", "c": 3, "img": "../tree/img/s_dae03e99983d.jpg"}, {"no": "WA7516b", "zh": "女款壓縮緊身褲", "c": 2, "img": "../tree/img/s_0dbe3bb039e3.jpg"}]}, {"name": "Aero Trail", "role": "新品", "styles": 13, "colors": 39, "pmin": 1580, "pmax": 4580, "pos": "越野跑系列，給越野跑者，建議中等深度。", "sty": [{"no": "MR7780a", "zh": "男款外套", "c": 2, "img": "../tree/img/s_02394bc4a17b.jpg"}, {"no": "MR7924a", "zh": "男款長袖上衣", "c": 2, "img": "../tree/img/s_edef73b86f2e.jpg"}, {"no": "MR7967a", "zh": "男款長袖上衣", "c": 4, "img": "../tree/img/s_e1ceca455da0.jpg"}, {"no": "MR7969a", "zh": "男款短袖上衣", "c": 4, "img": "../tree/img/s_6fb4f3fe06cd.jpg"}, {"no": "MR7972a", "zh": "男款無袖上衣", "c": 4, "img": "../tree/img/s_ee2f4d819438.jpg"}, {"no": "MR7925b", "zh": "男款短褲", "c": 3, "img": "../tree/img/s_01f97716fb92.jpg"}, {"no": "MR7926b", "zh": "男款短褲", "c": 2, "img": "../tree/img/s_a5030036e42c.jpg"}, {"no": "WR7772a", "zh": "女款外套", "c": 2, "img": "../tree/img/s_95678179a257.jpg"}, {"no": "WR7979a", "zh": "女款長袖上衣", "c": 3, "img": "../tree/img/s_0537281ab46c.jpg"}, {"no": "WR7981a", "zh": "女款長袖上衣", "c": 3, "img": "../tree/img/s_6509edb5b554.jpg"}, {"no": "WR7983a", "zh": "女款短袖上衣", "c": 4, "img": "../tree/img/s_76ff9d1b2acf.jpg"}, {"no": "WR7986a", "zh": "女款無袖上衣", "c": 3, "img": "../tree/img/s_fb57783b4031.jpg"}, {"no": "WR7961b", "zh": "女款短褲", "c": 3, "img": "../tree/img/s_179bb10180b6.jpg"}]}, {"name": "Ignition", "role": "補充款", "styles": 6, "colors": 8, "pmin": 3180, "pmax": 4580, "pos": "保暖跑步款，秋冬補充。", "sty": [{"no": "MR7519a", "zh": "男款連帽上衣", "c": 2, "img": "../tree/img/s_f2e99a41a7c6.jpg"}, {"no": "WR7507a", "zh": "女款連帽上衣", "c": 2, "img": "../tree/img/s_26b07ab13f06.jpg"}, {"no": "MA7831a", "zh": "男款壓縮上衣", "c": 1, "img": "../tree/img/s_ea8b47ba3d30.jpg"}, {"no": "WA7832a", "zh": "女款壓縮上衣", "c": 1, "img": "../tree/img/s_3876929d21e3.jpg"}, {"no": "MA6311b", "zh": "男款壓縮緊身褲", "c": 1, "img": "../tree/img/s_992dec815b5e.jpg"}, {"no": "WA6312b", "zh": "女款壓縮緊身褲", "c": 1, "img": "../tree/img/s_fd6eadaf9f0c.jpg"}]}]}, {"name": "訓練", "t": "Form 女款壓縮與 Force 訓練系列。", "cat": "服裝", "series": [{"name": "Form", "role": "補充款", "styles": 6, "colors": 26, "pmin": 2280, "pmax": 4080, "pos": "女款訓練壓縮，健身房女性客群。", "sty": [{"no": "WR7369a", "zh": "女款運動內衣", "c": 5, "img": "../tree/img/s_b46e3f9f7533.jpg"}, {"no": "WA7452b", "zh": "女款壓縮 3/4 褲", "c": 1, "img": "../tree/img/s_c6e5b37dc9af.jpg"}, {"no": "WA6908b", "zh": "女款壓縮 7/8 褲", "c": 4, "img": "../tree/img/s_e66cfb63b15b.jpg"}, {"no": "WA7629b", "zh": "女款壓縮短褲", "c": 5, "img": "../tree/img/s_e3c0a868c8f8.jpg"}, {"no": "WA6907b", "zh": "女款壓縮短褲", "c": 5, "img": "../tree/img/s_6721cd14eba8.jpg"}, {"no": "WA6874b", "zh": "女款壓縮緊身褲", "c": 6, "img": "../tree/img/s_3e9726614545.jpg"}]}, {"name": "Force", "role": "補充款", "styles": 4, "colors": 8, "pmin": 2180, "pmax": 4680, "pos": "訓練短袖與背心，款少。", "sty": [{"no": "MR8055a", "zh": "男款短袖上衣", "c": 3, "img": "../tree/img/s_df64ecd8431d.jpg"}, {"no": "MR8056a", "zh": "男款無袖上衣", "c": 3, "img": "../tree/img/s_9cda3fcd1f1f.jpg"}, {"no": "MA5366b", "zh": "男款壓縮短褲", "c": 1, "img": "../tree/img/s_b098537cc780.jpg"}, {"no": "MA5365b", "zh": "男款壓縮緊身褲", "c": 1, "img": "../tree/img/s_2294c77d9222.jpg"}]}]}, {"name": "團體運動・恢復・休閒", "t": "X Core 基礎壓縮、Recovery 恢復、Signature 運動休閒。", "cat": "服裝", "series": [{"name": "X Core", "role": "長銷基本", "styles": 11, "colors": 28, "pmin": 1480, "pmax": 3380, "pos": "基礎壓縮衣褲，球類與團體運動客群。", "sty": [{"no": "MA6398a", "zh": "男款壓縮上衣", "c": 4, "img": "../tree/img/s_97b4524402cd.jpg"}, {"no": "MA6399a", "zh": "男款壓縮上衣", "c": 4, "img": "../tree/img/s_f79b2e2c5bcb.jpg"}, {"no": "MA6400a", "zh": "男款壓縮上衣", "c": 3, "img": "../tree/img/s_9b69a31606ef.jpg"}, {"no": "MA3850b", "zh": "男款壓縮 3/4 褲", "c": 1, "img": "../tree/img/s_03306c592831.jpg"}, {"no": "MA3851b", "zh": "男款壓縮短褲", "c": 5, "img": "../tree/img/s_83b95731f40b.jpg"}, {"no": "MA3849b", "zh": "男款壓縮緊身褲", "c": 2, "img": "../tree/img/s_dc91417d5ffa.jpg"}, {"no": "WA6401a", "zh": "女款壓縮上衣", "c": 4, "img": "../tree/img/s_a12bef50ceb8.jpg"}, {"no": "WA7649a", "zh": "女款壓縮上衣", "c": 2, "img": "../tree/img/s_265874f36fdd.jpg"}, {"no": "WA7333b", "zh": "女款壓縮短褲", "c": 1, "img": "../tree/img/s_2172b7addfb8.jpg"}, {"no": "WA7596b", "zh": "女款壓縮短褲", "c": 1, "img": "../tree/img/s_f9aee5038ead.jpg"}, {"no": "WA7598b", "zh": "女款壓縮緊身褲", "c": 1, "img": "../tree/img/s_17981ec8d2fd.jpg"}]}, {"name": "Signature", "role": "長銷基本", "styles": 4, "colors": 20, "pmin": 1280, "pmax": 2280, "pos": "LOGO 運動休閒款，日常穿搭。", "sty": [{"no": "MR7590a", "zh": "男款長袖上衣", "c": 5, "img": "../tree/img/s_dd5064bc798d.jpg"}, {"no": "MR7544a", "zh": "男款短袖上衣", "c": 7, "img": "../tree/img/s_e5aa9bd67dd1.jpg"}, {"no": "MR7511a", "zh": "男款無袖上衣", "c": 5, "img": "../tree/img/s_664047fb27b8.jpg"}, {"no": "MR7872b", "zh": "男款短褲", "c": 3, "img": "../tree/img/s_594f9b15a247.jpg"}]}, {"name": "Recovery", "role": "專業機能", "styles": 4, "colors": 4, "pmin": 3580, "pmax": 4980, "pos": "恢復壓縮緊身褲，賽後恢復需求。", "sty": [{"no": "MA6914b", "zh": "男款壓縮緊身褲", "c": 1, "img": "../tree/img/s_595d9fba7735.jpg"}, {"no": "MA4419b", "zh": "男款壓縮緊身褲", "c": 1, "img": "../tree/img/s_66bcdcea3649.jpg"}, {"no": "WA6915b", "zh": "女款壓縮緊身褲", "c": 1, "img": "../tree/img/s_d607020af570.jpg"}, {"no": "WA4420b", "zh": "女款壓縮緊身褲", "c": 1, "img": "../tree/img/s_50265815d72d.jpg"}]}]}, {"name": "跑步", "t": "跑步帽、遮陽帽、小腿套、袖套與機能襪。", "cat": "配件", "series": [{"name": "Aero 配件", "role": "主力", "styles": 9, "colors": 58, "pmin": 680, "pmax": 5180, "pos": "遮陽帽、跑步帽是跑步配件主力。", "sty": [{"no": "MQ7915g", "zh": "男款後背包", "c": 2, "img": "../tree/img/s_36ff41cd984f.jpg"}, {"no": "UA7837a", "zh": "中性袖套", "c": 5, "img": "../tree/img/s_43ba876b3e50.jpg"}, {"no": "UQ8032f", "zh": "中性帽子", "c": 2, "img": "../tree/img/s_56e7b800253e.jpg"}, {"no": "UQ5685f", "zh": "中性帽子", "c": 14, "img": "../tree/img/s_c1bd6c1ab61b.jpg"}, {"no": "UQ6165f", "zh": "中性遮陽帽", "c": 14, "img": "../tree/img/s_5a325315d071.jpg"}, {"no": "UQ5686f", "zh": "中性遮陽帽", "c": 14, "img": "../tree/img/s_5c502a655d56.jpg"}, {"no": "UQ7848g", "zh": "中性其他", "c": 3, "img": "../tree/img/s_1c4adaab81ac.jpg"}, {"no": "UQ8010h", "zh": "中性手套", "c": 2, "img": "../tree/img/s_d78c0259fb18.jpg"}, {"no": "WQ7916g", "zh": "女款後背包", "c": 2, "img": "../tree/img/s_38ee7b6c7b0a.jpg"}]}, {"name": "Vectr（跑步）", "role": "主力", "styles": 8, "colors": 27, "pmin": 780, "pmax": 1880, "pos": "襪子佔專賣店配件近 5 成，Vectr 跑步襪是走量主力。", "sty": [{"no": "UA5047e", "zh": "中性襪子", "c": 2, "img": "../tree/img/s_31c3ac0d0d2f.jpg"}, {"no": "UA7005e", "zh": "中性襪子", "c": 10, "img": "../tree/img/s_e4fa8ec9e6fd.jpg"}, {"no": "UA5155e", "zh": "中性襪子", "c": 4, "img": "../tree/img/s_2875f702aa9b.jpg"}, {"no": "UA5042e", "zh": "中性襪子", "c": 4, "img": "../tree/img/s_4a125133c7e8.jpg"}, {"no": "UA8040e", "zh": "中性襪子", "c": 1, "img": "../tree/img/s_2856c935c992.jpg"}, {"no": "UA8036e", "zh": "中性襪子", "c": 1, "img": "../tree/img/s_32a627d2df3c.jpg"}, {"no": "UA7028e", "zh": "中性襪子", "c": 2, "img": "../tree/img/s_970bcc67281e.jpg"}, {"no": "UA7027e", "zh": "中性襪子", "c": 3, "img": "../tree/img/s_38819353f26b.jpg"}]}, {"name": "Light Speed 配件", "role": "長銷基本", "styles": 5, "colors": 24, "pmin": 1180, "pmax": 2180, "pos": "跑步帽與小腿套。", "sty": [{"no": "UA7834a", "zh": "中性袖套", "c": 3, "img": "../tree/img/s_de53e6183721.jpg"}, {"no": "UA3064b", "zh": "中性小腿套", "c": 3, "img": "../tree/img/s_4451239b2e6f.jpg"}, {"no": "UQ7690b", "zh": "中性小腿套", "c": 3, "img": "../tree/img/s_9f94347e80d3.jpg"}, {"no": "UQ8072f", "zh": "中性帽子", "c": 8, "img": "../tree/img/s_463f3f705a5f.jpg"}, {"no": "UQ8073f", "zh": "中性帽子", "c": 7, "img": "../tree/img/s_db5d49d7b49c.jpg"}]}, {"name": "X Core 配件", "role": "專業機能", "styles": 3, "colors": 9, "pmin": 1580, "pmax": 1880, "pos": "小腿套佔專賣店配件 18%，X Core 小腿套是基本盤。", "sty": [{"no": "UA4009a", "zh": "中性袖套", "c": 2, "img": "../tree/img/s_064d46c1b9d7.jpg"}, {"no": "UA1987b", "zh": "中性小腿套", "c": 2, "img": "../tree/img/s_30076e641d31.jpg"}, {"no": "UA5458b", "zh": "中性小腿套", "c": 5, "img": "../tree/img/s_4391085fb647.jpg"}]}, {"name": "Aero Trail 配件", "role": "補充款", "styles": 3, "colors": 6, "pmin": 1380, "pmax": 2180, "pos": "越野帽款。", "sty": [{"no": "UQ7620f", "zh": "中性帽子", "c": 3, "img": "../tree/img/s_b11c2aa6d4a8.jpg"}, {"no": "UQ8047f", "zh": "中性帽子", "c": 2, "img": "../tree/img/s_90b6a34dde6f.jpg"}, {"no": "UQ7667g", "zh": "中性其他", "c": 1, "img": "../tree/img/s_495cae78c7bf.jpg"}]}, {"name": "Basics（跑步）", "role": "加購小物", "styles": 2, "colors": 3, "pmin": 680, "pmax": 780, "pos": "跑步小配件。", "sty": [{"no": "UQ5692f", "zh": "中性帽子", "c": 1, "img": "../tree/img/s_a8bad3d429d6.jpg"}, {"no": "UA1855g", "zh": "中性其他", "c": 2, "img": "../tree/img/s_96a6be07ef2b.jpg"}]}]}, {"name": "訓練・其他", "t": "訓練襪、恢復壓縮襪、帽款與泳鏡。", "cat": "配件", "series": [{"name": "Vectr（訓練）", "role": "長銷基本", "styles": 4, "colors": 20, "pmin": 780, "pmax": 1880, "pos": "Vectr 訓練襪，跟跑步襪一起陳列。", "sty": [{"no": "UA5048e", "zh": "中性襪子", "c": 4, "img": "../tree/img/s_c640e90c2334.jpg"}, {"no": "UA5053e", "zh": "中性襪子", "c": 10, "img": "../tree/img/s_3cefb454ad86.jpg"}, {"no": "UA5156e", "zh": "中性襪子", "c": 2, "img": "../tree/img/s_1941b975792a.jpg"}, {"no": "UA5043e", "zh": "中性襪子", "c": 4, "img": "../tree/img/s_b5025dbe5aaf.jpg"}]}, {"name": "Fluid", "role": "加購小物", "styles": 3, "colors": 8, "pmin": 880, "pmax": 1380, "pos": "訓練襪加購款。", "sty": [{"no": "UQ7356e", "zh": "中性襪子", "c": 5, "img": "../tree/img/s_f336e01776dc.jpg"}, {"no": "UQ7706e", "zh": "中性襪子", "c": 1, "img": "../tree/img/s_5cb02d5584b6.jpg"}, {"no": "UA7630e", "zh": "中性襪子", "c": 2, "img": "../tree/img/s_7b1ac08c9c1b.jpg"}]}, {"name": "Recovery 配件", "role": "專業機能", "styles": 4, "colors": 8, "pmin": 1580, "pmax": 2580, "pos": "恢復壓縮襪與小腿套。", "sty": [{"no": "UA7443a", "zh": "中性袖套", "c": 2, "img": "../tree/img/s_2c302c65bad6.jpg"}, {"no": "UA7444b", "zh": "中性小腿套", "c": 2, "img": "../tree/img/s_543489522c44.jpg"}, {"no": "UA7634e", "zh": "中性襪子", "c": 2, "img": "../tree/img/s_380620f6641e.jpg"}, {"no": "UA7445e", "zh": "中性襪子", "c": 2, "img": "../tree/img/s_57060fc91d4e.jpg"}]}, {"name": "Signature 配件", "role": "加購小物", "styles": 1, "colors": 4, "pmin": 1080, "pmax": 1080, "pos": "LOGO 帽款。", "sty": [{"no": "UQ7670f", "zh": "中性帽子", "c": 4, "img": "../tree/img/s_67663ec15d94.jpg"}]}, {"name": "Propel", "role": "新品", "styles": 1, "colors": 4, "pmin": 1080, "pmax": 1080, "pos": "泳鏡新品，游泳、鐵人三項客群加購。", "sty": [{"no": "UQ7149k", "zh": "中性泳鏡", "c": 4, "img": "../tree/img/s_5bf999d0922e.jpg"}]}, {"name": "Basics（運動休閒）", "role": "加購小物", "styles": 1, "colors": 2, "pmin": 980, "pmax": 980, "pos": "基本款襪。", "sty": [{"no": "UQ7238e", "zh": "中性襪子", "c": 2, "img": "../tree/img/s_7ca9b4d00b37.jpg"}]}, {"name": "Force 配件", "role": "加購小物", "styles": 1, "colors": 2, "pmin": 2180, "pmax": 2180, "pos": "訓練袖套。", "sty": [{"no": "UA3513a", "zh": "中性袖套", "c": 2, "img": "../tree/img/s_9189f45638ae.jpg"}]}, {"name": "Basics（鐵人三項）", "role": "加購小物", "styles": 1, "colors": 1, "pmin": 680, "pmax": 680, "pos": "鐵人三項小配件。", "sty": [{"no": "UQ3800g", "zh": "中性其他", "c": 1, "img": "../tree/img/s_43ff98c6626e.jpg"}]}]}];
+const GR={"UA5053e": [1, "Vectr Cushion 中筒襪，專賣店賣最好的一款，襪子佔配件近一半。"], "MA5331b": [1, "Light Speed 壓縮短褲，壓縮下身是 2XU 最大宗。"], "UA7005e": [1, "Vectr Light Cushion 中筒襪，跑步襪第二名。"], "MA5305b": [1, "Light Speed 壓縮緊身褲，MCS 肌貼支撐，跑者指名款。"], "UA3064b": [1, "Light Speed 小腿套，跑馬拉松必備。"], "MR6903b": [1, "Aero 5 吋短褲，跑步短褲最好賣的一款。"], "WR7348a": [1, "Aero 中強度運動內衣，女款最好賣。"], "UQ5685f": [1, "Aero 跑步帽，帽子好加購。"], "UA5155e": [1, "Vectr 全長襪，跑步襪第三名。"], "MA3849b": [1, "X Core 壓縮緊身褲，球類、訓練客群都能穿。"], "UA3513a": [2, "Force 壓縮臂套，袖套好加購。"], "MR7351b": [2, "Aero 2-in-1 短褲，內有壓縮內褲。"], "WR7352b": [2, "Aero 女款高腰 2-in-1 短褲，女款跑步短褲好賣。"], "MA5365b": [2, "Force 壓縮緊身褲，訓練客群。"], "UQ6165f": [2, "Performance 遮陽帽，跑者夏天必備。"], "MA7377b": [2, "Aero Mesh 壓縮緊身褲，透氣款。"], "WA6874b": [2, "Form 高腰壓縮緊身褲，女款健身房客群好賣。"], "WA7516b": [2, "Light Speed React 女款高腰緊身褲。"], "MA6398a": [2, "X Core 壓縮長袖上衣，冬天內層。"]};
+const HOW={"Aero": "跑步主線，短褲與背心先下，運動內衣補女款。", "Light Speed": "壓縮短褲、緊身褲主力，基本色下足。", "Aero Trail": "越野跑客群，長袖與護頸帽做話題。", "Ignition": "秋冬保暖跑步款，少量。", "Form": "女款健身房客群，高腰緊身褲先下。", "Force": "訓練壓縮，緊身褲與臂套。", "X Core": "基礎壓縮衣褲，球類與團體運動客群。", "Signature": "LOGO 休閒款，每店 1–2 款。", "Recovery": "恢復壓縮，賽後客群。", "Aero 配件": "跑步帽、遮陽帽好加購。", "Vectr（跑步）": "跑步襪主力，每個尺寸下足。", "Light Speed 配件": "小腿套跟壓縮褲一起推。", "X Core 配件": "小腿套基本盤。"};
+const G1="★ 熱賣延續款",G2="☆ 銷售推薦";
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const nt=n=>Number(n).toLocaleString('en-US');
+const RC={'主力':'#a63a17','長銷基本':'#1d1d1b','入門走量':'#6b7f5a','補充款':'#8a877f','高單形象':'#3b5b7a','聯名':'#7a3b6a','專業機能':'#4f6f72','新品':'#2f6f4f','潮流話題':'#9a5b16','試單觀察':'#8a877f','加購小物':'#8a877f','限定款':'#7a3b6a','生活帽款':'#6b7f5a'};
+const gOf=no=>(GR[no]||[0])[0];
+const GB=g=>g===1?`<i class="gb g1">${esc(G1)}</i>`:g===2?`<i class="gb g2">${esc(G2)}</i>`:'<i class="gb g3">可選</i>';
+const price=s=>s.pmin?'NT$'+nt(s.pmin)+(s.pmax!==s.pmin?'–'+nt(s.pmax):''):'';
+const sid=(l,s)=>'g-'+(l+'-'+s).replace(/[^\w\u4e00-\u9fff]+/g,'-');
+document.getElementById('map2').innerHTML=L.map(l=>`<div class="ml"><div class="mlh"><b>${esc(l.name)}</b><span>${esc(l.t)}</span></div><div class="mss">${l.series.map(s=>{const c1=s.sty.filter(x=>gOf(x.no)===1).length,c2=s.sty.filter(x=>gOf(x.no)===2).length;return `<a class="ms" href="#${sid(l.name,s.name)}"><div class="msn">${esc(s.name)}</div>${s.role?`<span class="role" style="background:${RC[s.role]||'#8a877f'}">${esc(s.role)}</span>`:''}<div class="msm">${s.styles} 款${price(s)?'・'+price(s):''}</div><div class="msg">${c1?`<i class="gb g1">★ ${c1}</i>`:''}${c2?`<i class="gb g2">☆ ${c2}</i>`:''}${!c1&&!c2?'<i class="gb g3">可選</i>':''}</div></a>`;}).join('')}</div></div>`).join('');
+document.getElementById('grades').innerHTML=L.map(l=>`<div class="lineh"><b>${esc(l.name)}</b><span>${esc(l.t)}</span></div>${l.series.map(s=>{const st=[...s.sty].sort((a,b)=>((gOf(a.no)||9)-(gOf(b.no)||9)));
+ return `<div class="gs" id="${sid(l.name,s.name)}"><div class="gsi"><span class="sn">${esc(s.name)}</span>${s.role?`<span class="role" style="background:${RC[s.role]||'#8a877f'}">${esc(s.role)}</span>`:''}<div class="cnt">${s.styles} 款・${s.colors} 色${price(s)?'・'+price(s):''}</div><div class="how">${esc(HOW[s.name]||s.pos||'')}</div></div>
+ <div class="strip">${st.map(x=>{const g=gOf(x.no);return `<div class="pc g${g}">${GB(g)}${x.img?`<img src="${x.img}" alt="" loading="lazy">`:''}<h4>${esc(x.zh)}</h4><div class="c">${x.c} 色・${esc(x.no)}</div>${g?`<div class="why">${esc(GR[x.no][1])}</div>`:''}</div>`;}).join('')}</div></div>`;}).join('')}`).join('');
+if(window.top!==window){document.querySelectorAll('a[href="../"]').forEach(a=>a.addEventListener('click',ev=>{ev.preventDefault();parent.postMessage('guide-start',location.origin);}));document.querySelectorAll('a[href="../tree/"]').forEach(a=>a.target='_blank');}
+</script>
+</body>
+</html>

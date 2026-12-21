@@ -4,7 +4,7 @@ TITLE='2XU H2-27 系列樹狀圖'; WM='2XU'; H1='H2-27 系列樹狀圖'
 LINK='https://marcwang13.github.io/2xu-h227-order/'; PDF='2XU_H227_系列樹狀圖.pdf'
 ROOT='2XU H2-27'; ROOTSUB='正式訂貨'; COLS=2
 SALES_BRAND='2XU'
-FOOT='資料來源：2XU H2-27 訂貨系統，2026/12 版。品類銷售佔比＝WHL 系統直營門市 2025/12–2026/11。建議售價＝台灣建議售價（NTD）。角色標籤依去年直營品類銷售、款色數判斷，為艾盟仕內部整理，供選貨參考。'
+FOOT='資料來源：2XU H2-27 訂貨系統，2026/12 版。品類銷售佔比＝WHL 系統專賣店 2025/12–2026/11。建議售價＝台灣建議售價（NTD）。角色標籤依專賣店品類銷售、款色數判斷，為艾盟仕內部整理，供選貨參考。'
 _s=open(REPO+'/data.js').read(); _a=_s.index('window.SDR_ITEMS='); _D=json.JSONDecoder().raw_decode(_s[_a+17:])[0]
 _multi=collections.defaultdict(set)
 for x in _D: _multi[(x['sheet'],x['div'])].add(x['act'])
@@ -24,8 +24,8 @@ BOOKS=[dict(k='app',t='服裝',sub='Apparel',season='H2-27',col='#1d1d1b',mc='AP
    dict(name='訓練・其他',match=A(['訓練','恢復','運動休閒','游泳','鐵人三項'],'ACC'),t='訓練襪、恢復壓縮襪、帽款與泳鏡。'),
  ])]
 P={
-'Aero':dict(role='主力',pos='款數最多的跑步線，短褲、背心是去年直營短褲類（佔服裝 28%）的主力。'),
-'Light Speed':dict(role='主力',pos='壓縮長褲、短褲是 2XU 去年直營最大宗（合計約 6 成），Light Speed 是跑步壓縮主力。'),
+'Aero':dict(role='主力',pos='款數最多的跑步線，短褲、背心是專賣店短褲類（壓縮短褲加一般短褲，約佔服裝四分之一）的主力。'),
+'Light Speed':dict(role='主力',pos='壓縮長褲、短褲是 2XU 專賣店最大宗（合計約佔服裝一半），Light Speed 是跑步壓縮主力。'),
 'Aero Trail':dict(role='新品',pos='越野跑系列，給越野跑者，建議中等深度。'),
 'Ignition':dict(role='補充款',pos='保暖跑步款，秋冬補充。'),
 'X Core':dict(role='長銷基本',pos='基礎壓縮衣褲，球類與團體運動客群。'),
@@ -35,16 +35,16 @@ P={
 'Signature':dict(role='長銷基本',pos='LOGO 運動休閒款，日常穿搭。'),
 'Aero 配件':dict(role='主力',pos='遮陽帽、跑步帽是跑步配件主力。'),
 'Light Speed 配件':dict(role='長銷基本',pos='跑步帽與小腿套。'),
-'X Core 配件':dict(role='專業機能',pos='小腿套佔去年直營配件 18%，X Core 小腿套是基本盤。'),
+'X Core 配件':dict(role='專業機能',pos='小腿套佔專賣店配件 18%，X Core 小腿套是基本盤。'),
 'Aero Trail 配件':dict(role='補充款',pos='越野帽款。'),
 'Force 配件':dict(role='加購小物',pos='訓練袖套。'),
 'Recovery 配件':dict(role='專業機能',pos='恢復壓縮襪與小腿套。'),
 'Signature 配件':dict(role='加購小物',pos='LOGO 帽款。'),
-'Vectr（跑步）':dict(role='主力',pos='襪子佔去年直營配件近 5 成，Vectr 跑步襪是走量主力。'),
+'Vectr（跑步）':dict(role='主力',pos='襪子佔專賣店配件近 5 成，Vectr 跑步襪是走量主力。'),
 'Vectr（訓練）':dict(role='長銷基本',pos='Vectr 訓練襪，跟跑步襪一起陳列。'),
 'Fluid':dict(role='加購小物',pos='訓練襪加購款。'),
 'Basics（運動休閒）':dict(role='加購小物',pos='基本款襪。'),
 'Basics（跑步）':dict(role='加購小物',pos='跑步小配件。'),
 'Basics（鐵人三項）':dict(role='加購小物',pos='鐵人三項小配件。'),
-'Propel':dict(role='試單觀察',pos='泳鏡，去年沒有銷售紀錄，少量試單。'),
+'Propel':dict(role='新品',pos='泳鏡新品，游泳、鐵人三項客群加購。'),
 }
