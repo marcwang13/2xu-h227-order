@@ -3,13 +3,15 @@
 用法：python3 tools/guide/patch_guide.py <index.html> <sessionStorage 鍵前綴，例 bys>
 - config.js 設 GUIDE（指南網址，相對於頁面 base）、GUIDE_TITLE（視窗標題）就會啟用；沒設 GUIDE 不影響。
 - 頁首「系列樹狀圖」(#v-tree) 後面加「本次下單-下單指南」按鈕；每次進站（同一分頁一次）先跳出，按關閉或指南裡的「開始下單」回到下單頁。
-- 已套過（有 v-dguide）就跳過；找不到錨點就停。"""
+- 已套過（有 v-dguide）就跳過；找不到錨點就停。
+- 手機版頁首按鈕變多會超出畫面，所以 .views 在 760px 以下改成可換行。"""
 import re, sys
 p, key = sys.argv[1], sys.argv[2]
 s = open(p, encoding='utf-8').read()
 if 'v-dguide' in s:
     print(p, '已經有下單指南入口，略過'); sys.exit()
 CSS = """.panel.gdp{max-width:1440px;width:96vw;height:92vh;margin:auto;display:flex;flex-direction:column;gap:10px;border-radius:10px}.gdp iframe{flex:1;width:100%;border:0;border-radius:10px;background:#f4f2ee}
+@media (max-width:760px){.views{flex-wrap:wrap;row-gap:4px;border-radius:16px}.views button{flex:1 1 auto;min-width:0}}
 @media (max-width:600px){.panel.gdp{width:100vw;height:94vh;padding:10px}.gdp .phead h2{font-size:17px;white-space:nowrap}.gdp .gdl{display:none}.gdp .phead [data-close]{margin-left:auto}.gdp .phead a{display:none}}
 """
 JS = """
