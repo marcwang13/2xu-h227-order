@@ -751,16 +751,32 @@ tfoot td{font-weight:700;background:var(--sunk)}
 (function(){
   const CFG=window.SDR_CONFIG||{}; const URL_=(CFG.SUBMIT_URL||'').trim();
   const HKEY='2xu-h227-sent-v1';
-  let ticket='', fromHash=false;
+  let ticket='', fromHash=false, FOCUS=null;
   try{
     const q=new URLSearchParams(location.search);
     if(q.has('admin')){ q.delete('admin'); history.replaceState(null,'',location.pathname+(q.toString()?'?'+q:'')+location.hash); }
     ['sdr-admin','dst-admin','2xu-admin','2xu-admin','bys-admin','byf-admin','ftw-admin'].forEach(k=>{ try{ localStorage.removeItem(k); }catch(e){} });
     const hm=/^#admin=([^&]+)/.exec(location.hash||'');
+    try{ const hp=new URLSearchParams(String(location.hash||'').replace(/^#/,'')); const fo=hp.get('oid'); if(hm&&fo) FOCUS={oid:fo,go:hp.get('go')==='xls'?'xls':'view'}; }catch(e){}
     if(hm){ fromHash=true; sessionStorage.setItem('pre-sso', decodeURIComponent(hm[1])); history.replaceState(null,'',location.pathname+location.search); }
     ticket=sessionStorage.getItem('pre-sso')||'';
   }catch(e){}
   let ADMIN='';
+  // 12/21 內部站預訂單檢視點經銷商 → 直接開這張單的明細（view）或下載這張單的 Excel（xls）
+  function focusOrder(F){
+    const t0=Date.now();
+    const btn=a=>Array.from(document.querySelectorAll('['+a+']')).find(b=>String(b.getAttribute(a)).split('|')[1]===F.oid);
+    const note=(txt,err)=>{ let n=document.getElementById('pv-focus-note'); if(!n){ n=document.createElement('div'); n.id='pv-focus-note'; n.setAttribute('role','status'); n.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9999;color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;line-height:1.5;box-shadow:0 8px 24px rgba(0,0,0,.25);max-width:90vw'; document.body.appendChild(n); } n.style.background=err?'#b42318':'#1d1d1f'; n.textContent=txt; clearTimeout(n._t); n._t=setTimeout(()=>n.remove(),7000); };
+    const mark=b=>{ const c=b&&b.closest('.oc'); if(!c) return; c.style.outline='3px solid #f5b400'; c.style.outlineOffset='3px'; c.scrollIntoView({block:'start',behavior:'smooth'}); };
+    const iv=setInterval(()=>{
+      const d=btn('data-adet');
+      if(!d){ if(Date.now()-t0>45000){ clearInterval(iv); note('找不到這張訂單，可能已作廢或刪除',true); } return; }
+      clearInterval(iv);
+      if(F.go==='xls'){ const x=btn('data-axls'); mark(x); if(x){ x.click(); note('正在下載這張訂單的 Excel，下載好就可以關掉這個分頁'); } return; }
+      if(!/收起/.test(d.textContent)) d.click();
+      setTimeout(()=>{ mark(btn('data-adet')); note('已打開這張訂單的明細'); },200);
+    },200);
+  }
   let ACACHE={};
   function toPageOrder(o){ const IT=window.SDR_ITEMS||[]; const key=l=>{ const it=IT.find(i=>i.sku===l.sku&&i.sheet===l.sheet)||IT.find(i=>i.sku===l.sku); return it?it.id:('x:'+l.sku+'|'+l.color); };
     const agg={}; const br={}; const brOrder=[];
@@ -786,6 +802,7 @@ tfoot td{font-weight:700;background:var(--sunk)}
     }catch(e){ ticket=''; try{ sessionStorage.removeItem('pre-sso'); }catch(x){} }
     window.SDR_ADMIN.on=!!ADMIN;
     if(ADMIN&&fromHash){ let n=0; const iv=setInterval(()=>{ const v=document.getElementById('v-admin'); if(v&&!v.hidden){ clearInterval(iv); v.click(); } else if(++n>50) clearInterval(iv); },100); }
+    if(ADMIN&&FOCUS) focusOrder(FOCUS);
   })();
   async function refreshMine(){ const a=auth(); if(!a||!URL_){ SRV=[]; emit(); return; } try{ const t=await post({action:'mine',auth:a}); const j=JSON.parse(t); if(j.error==='login_required'){ try{ localStorage.removeItem(AKEY); }catch(e){} SRV=[]; } else SRV=(j.orders||[]).map(toPageOrder); }catch(e){} emit(); }
   window.SDR_AUTH={ get:auth,
