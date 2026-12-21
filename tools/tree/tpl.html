@@ -145,7 +145,7 @@ document.getElementById('legend').innerHTML=Object.entries(ROLE_C).map(([r,c])=>
 const nt=n=>n.toLocaleString('en-US');const srp=s=>s.pmin==null?'待定':`NT$${nt(s.pmin)}${s.pmax!==s.pmin?'–'+nt(s.pmax):''}${s.pend?'（部分待定）':''}`;
 const sum=(a,f)=>a.reduce((x,y)=>x+f(y),0);
 const wan=n=>n>=1e8?(n/1e8).toFixed(2)+' 億':Math.round(n/1e4).toLocaleString('en-US')+' 萬';
-function salesHTML(b){const s=b.sales;if(!s||!s.amt)return b.sales?`<div class="sales"><h4>${s?s.period:''} 品類銷售佔比</h4><span style="font-size:12px;color:#8a877f">去年沒有這個大類的銷售資料</span></div>`:'';
+function salesHTML(b){const s=b.sales;if(!s||!s.amt)return '';
  return `<div class="sales"><h4>${s.period} 品類銷售佔比</h4><div class="sgrid${s.lines&&s.lines.length?' two':''}"><div><div class="sub">品類</div>${bars(s.top.map(x=>[x[0],x[2]]),b.col)}</div>${s.lines&&s.lines.length?`<div><div class="sub">產品線</div>${bars(s.lines,b.col)}</div>`:''}</div></div>`;}
 function bars(L,col){if(!L.length)return'';const mx=Math.max(...L.map(x=>x[1]));return `<div class="bars">${L.map(([k,p])=>`<div class="br"><span>${esc(k)}</span><i style="width:${Math.max(3,p/mx*100)}%;background:${col}"></i><em>${Math.round(p*100)}%</em></div>`).join('')}</div>`;}
 (function(){const el=document.getElementById('tops');if(!CFG.tops||!CFG.tops.length){el.remove();return;}el.innerHTML=CFG.tops.map(x=>`<div class="sales"><h4><b>${esc(x.name)}</b>${x.period} 品類銷售佔比</h4>${bars(x.top.map(z=>[z[0],z[2]]),x.col)}</div>`).join('');})();
