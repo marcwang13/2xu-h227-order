@@ -796,6 +796,10 @@ tfoot td{font-weight:700;background:var(--sunk)}
   async function post(body){ const opt={method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)};
     try{ const r=await fetch(URL_,{...opt,redirect:'follow'}); return (await r.text()).trim(); }
     catch(e){ await fetch(URL_,{...opt,mode:'no-cors'}); return 'ok'; } }
+  // 12/24 通行證過期續用：從內部站再開一次「訂單彙整」，新通行證會傳給還開著的分頁，原分頁直接再按儲存
+  let ssoChan=null;
+  try{ ssoChan=new BroadcastChannel('emers-pre-sso'); ssoChan.onmessage=e=>{ const t=e&&e.data&&e.data.ticket; if(!t||t===ADMIN||!ADMIN) return; ADMIN=ticket=String(t); try{ sessionStorage.setItem('pre-sso',ADMIN); }catch(x){} window.SDR_ADMIN.on=true; const m=document.querySelector('#sub-msg .err, #sub-msg.err'); if(m) m.textContent='通行證已更新，改好的數量都還在，請再按一次「儲存修改」。'; }; }catch(e){}
+  async function postStaff(body){ const res=await post(body); if(res!=='forbidden') return res; await new Promise(r=>setTimeout(r,1500)); return await post({...body,ticket:ADMIN}); }
   const memberGate=(async()=>{
     if(!ticket||!URL_) return;
     try{
@@ -805,6 +809,7 @@ tfoot td{font-weight:700;background:var(--sunk)}
       else { ticket=''; try{ sessionStorage.removeItem('pre-sso'); }catch(e){} }
     }catch(e){ ticket=''; try{ sessionStorage.removeItem('pre-sso'); }catch(x){} }
     window.SDR_ADMIN.on=!!ADMIN;
+    if(ADMIN&&fromHash&&ssoChan){ try{ ssoChan.postMessage({ticket:ADMIN}); }catch(e){} }
     if(ADMIN&&fromHash){ let n=0; const iv=setInterval(()=>{ const v=document.getElementById('v-admin'); if(v&&!v.hidden){ clearInterval(iv); v.click(); } else if(++n>50) clearInterval(iv); },100); }
     if(ADMIN&&FOCUS) focusOrder(FOCUS);
   })();
@@ -817,7 +822,7 @@ tfoot td{font-weight:700;background:var(--sunk)}
   window.SDR_ADMIN={ on:!!ADMIN,
     async list(){ return await adminList(); },
     async del(oid){ const res=await post({action:'admin_delete',oid,ticket:ADMIN}); if(res==='ok'||res==='deleted') return; const err=new Error(res==='forbidden'?'訂單彙整權限無效或已過期':res==='void'?'這張訂單已作廢':res); err.code=res; throw err; },
-    async save(body){ const res=await post({...body,action:'admin_save',ticket:ADMIN}); delete body._xlsx; delete body._xlsxName;
+    async save(body){ const res=await postStaff({...body,action:'admin_save',ticket:ADMIN}); delete body._xlsx; delete body._xlsxName;
       if(res==='ok'||/<html/i.test(res)) return; const err=new Error(res==='forbidden'?'訂單彙整權限無效或已過期':res==='deleted'?'這張訂單已不在試算表（客人可能已刪除）':res==='void'?'這張訂單已作廢':res); err.code=res; throw err; } };
   const db={ doc(path){ const p=path.split('/'); return { async set(body){ if(p.length===4&&p[2]==='subs'){ const res=await post({...body,auth:auth()}); delete body._xlsx; delete body._xlsxName; if(KNOWN.includes(res)){ const err=new Error(res); err.code=res; throw err; } if(res==='deleted'||res==='void'){ try{ localStorage.setItem(HKEY,JSON.stringify(hist().filter(x=>x.oid!==body.oid))); }catch(e){} emit(); const err=new Error('order_closed'); err.code='order_closed'; throw err; } if(res&&res!=='ok'&&!/<html/i.test(res)) { const err=new Error(res); err.code='server'; throw err; } const h=hist().filter(x=>x.oid!==body.oid); h.push(body); try{ localStorage.setItem(HKEY,JSON.stringify(h)); }catch(e){} SRV=SRV.filter(x=>x.oid!==body.oid); emit(); refreshMine(); } }, async update(body){ if(p.length===4&&p[2]==='subs'&&ADMIN&&body&&body.status){ const res=await post({action:'status',oid:p[3],status:body.status,ticket:ADMIN}); if(res!=='ok'){ const err=new Error(res==='forbidden'?'訂單彙整權限無效或已過期':res==='deleted'?'這張訂單已不在試算表':res); err.code=res; throw err; } if(ACACHE[p[3]]) ACACHE[p[3]].status=body.status; } }, async delete(){ if(p.length===4&&p[2]==='subs'){ const res=await post({action:'cancel',oid:p[3],auth:auth()}); if(KNOWN.includes(res)){ const err=new Error(res); err.code=res; throw err; } if(res&&res!=='ok'&&res!=='deleted'&&res!=='void'&&!/<html/i.test(res)){ const err=new Error(res); err.code='server'; throw err; } try{ localStorage.setItem(HKEY,JSON.stringify(hist().filter(x=>x.oid!==p[3]))); }catch(e){} SRV=SRV.filter(x=>x.oid!==p[3]); emit(); } }, async get(){ return {exists:false,data:()=>undefined}; } }; },
     collection(path){ const parts=String(path||'').split('/');
@@ -1483,7 +1488,7 @@ async function adminSubmit(){
     const acc=S.admin&&S.admin.account; exitAdminEdit();
     $('#overlay').innerHTML=`<div class="scrim"><div class="panel" style="height:auto;margin:auto;max-width:440px;border-radius:8px"><h2>修改已儲存</h2><div class="msg ok">訂單 <b class="num">${esc(oid)}</b>：${t.sty} 款色、${fmt(t.qty)} 件。</div><p style="margin:0;color:var(--muted)">試算表的訂單、明細和店名分頁都已更新。${notifyCustomer&&acc?'調整通知和 Excel 已寄給 <b>'+esc(acc)+'</b>。':'這次沒有通知客人。'}</p><div style="display:flex;justify-content:flex-end"><button class="btn pri" data-close>回訂單彙整</button></div></div></div>`;
     reloadAdmin();
-  }catch(e){ msg('#sub-msg','err','儲存沒有成功（'+(e?.message||e?.code||'未知錯誤')+'）。改好的數量都還在，請稍後再試。'); btn.disabled=false; btn.textContent='儲存修改'; }
+  }catch(e){ msg('#sub-msg','err',e?.code==='forbidden'?'還沒存進去：訂單彙整的通行證過期了（每次開啟可用 8 小時）。改好的數量都還在，這頁先不要關。請到內部站再按一次「訂單彙整」，新分頁打開後回到這頁，再按「儲存修改」。':'儲存沒有成功（'+(e?.message||e?.code||'未知錯誤')+'）。改好的數量都還在，請稍後再試。'); btn.disabled=false; btn.textContent='儲存修改'; }
 }
 
 // ---------- views ----------
@@ -1732,6 +1737,7 @@ $('#admin').addEventListener('click',async e=>{
     return; }
   if(ae){ const [u,id]=ae.dataset.aedit.split('|'); const o=(adminOrders[u]||[]).find(x=>x.oid===id); if(!o) return;
     if(!window.SDR_ADMIN?.on){ msg('#admin-msg','err','請從內部站按「訂單彙整」重新開啟。'); return; }
+    if(adminEditing()&&S.editing===id&&confirm('這張單有上次改到一半、還沒儲存的數量。\n\n按「確定」接著改；按「取消」放棄那些修改，重新載入試算表上的訂單。')){ S.only=true; $('#only').checked=true; renderAll(); setView('order'); return; }
     const prev=adminEditing()?(S.admin.prev||null):snapForm();
     const miss=loadOrderToForm(o); S.admin={oid:o.oid,account:o.account||'',store:o.store||'',prev}; saveDraft();
     S.only=true; $('#only').checked=true; renderAll(); setView('order');
